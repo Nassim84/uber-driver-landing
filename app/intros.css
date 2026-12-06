@@ -1,0 +1,171 @@
+/* ===== Rideau d'ouverture (à chaque chargement du site) =====
+   Le rideau couvre l'écran dès le premier affichage, laisse passer les clics
+   et se cache tout seul à la fin (--intro-end). */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+  animation: intro-done 0s var(--intro-end, 1.85s) forwards;
+}
+@keyframes intro-done { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain { display: none; }
+}
+
+/* ---------- Cyber glitch ----------
+   0 → 1 s : balayage, phares, logo en glitch · 1 s : flash · 1,1 → 1,8 s : les portes s'ouvrent */
+
+.ic-panel {
+  position: absolute;
+  inset-inline: 0;
+  height: 50.5%;
+  background: #05070a;
+}
+.ic-panel-top { top: 0; animation: ic-open-top 0.7s 1.12s cubic-bezier(0.8, 0, 0.2, 1) forwards; }
+.ic-panel-bottom { bottom: 0; animation: ic-open-bottom 0.7s 1.12s cubic-bezier(0.8, 0, 0.2, 1) forwards; }
+.ic-panel::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7ef6f8 30%, #fff 50%, #7ef6f8 70%, transparent);
+  box-shadow: 0 0 24px 4px rgba(25, 203, 208, 0.8);
+  opacity: 0;
+  animation: ic-edge 0.7s 1.05s ease-out forwards;
+}
+.ic-panel-top::after { bottom: 0; }
+.ic-panel-bottom::after { top: 0; }
+@keyframes ic-open-top { to { transform: translateY(-102%); } }
+@keyframes ic-open-bottom { to { transform: translateY(102%); } }
+@keyframes ic-edge { 15% { opacity: 1; } 100% { opacity: 0.6; } }
+
+.ic-fx {
+  position: absolute;
+  inset: 0;
+  animation: ic-fx-out 0.32s 1s ease-in forwards;
+}
+@keyframes ic-fx-out { to { opacity: 0; transform: scale(1.12); filter: blur(8px); } }
+.ic-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+}
+.ic-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: rgba(25, 203, 208, 0.22);
+  filter: blur(120px);
+}
+.ic-streak {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 9999px;
+  animation-name: ride-streak;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+.ic-line {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #19cbd0 25%, #e8ffff 50%, #19cbd0 75%, transparent);
+  box-shadow: 0 0 20px 3px rgba(25, 203, 208, 0.7);
+  animation: ic-line 0.55s 0.05s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes ic-line { from { transform: scaleX(0); opacity: 0; } }
+
+.ic-logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.ic-mark {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 0 14px rgba(25, 203, 208, 0.7));
+  margin-bottom: 0.25rem;
+}
+.ic-mark path {
+  stroke-width: 1.2;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  fill-opacity: 0;
+  animation: ic-draw 0.5s 0.15s ease-out forwards, ic-fill 0.25s 0.55s ease-out forwards;
+}
+.ic-mark-white { fill: #f4f7f8; stroke: #f4f7f8; }
+.ic-mark-cyan { fill: #19cbd0; stroke: #19cbd0; }
+@keyframes ic-draw { to { stroke-dashoffset: 0; } }
+@keyframes ic-fill { to { fill-opacity: 1; } }
+
+.ic-word {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(25, 203, 208, 0.35);
+  animation: ic-word-in 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes ic-word-in { from { opacity: 0; letter-spacing: 0.25em; filter: blur(10px); } }
+/* Glitch : deux copies décalées (cyan / rouge) découpées en tranches qui sautent */
+.ic-word::before,
+.ic-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.ic-word::before { color: #19cbd0; animation: ic-glitch-a 0.65s 0.32s steps(1) forwards; }
+.ic-word::after { color: #ff3c46; animation: ic-glitch-b 0.65s 0.32s steps(1) forwards; }
+@keyframes ic-glitch-a {
+  0% { opacity: 1; clip-path: inset(10% 0 70% 0); transform: translate(-6px, 0); }
+  15% { clip-path: inset(55% 0 20% 0); transform: translate(5px, 0); }
+  30% { clip-path: inset(30% 0 45% 0); transform: translate(-3px, 0); }
+  45% { clip-path: inset(75% 0 5% 0); transform: translate(7px, 0); }
+  60% { clip-path: inset(5% 0 80% 0); transform: translate(-4px, 0); }
+  75% { clip-path: inset(40% 0 35% 0); transform: translate(2px, 0); }
+  90%, 100% { opacity: 0; }
+}
+@keyframes ic-glitch-b {
+  0% { opacity: 1; clip-path: inset(60% 0 15% 0); transform: translate(6px, 0); }
+  15% { clip-path: inset(20% 0 60% 0); transform: translate(-5px, 0); }
+  30% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 0); }
+  45% { clip-path: inset(15% 0 65% 0); transform: translate(-7px, 0); }
+  60% { clip-path: inset(45% 0 30% 0); transform: translate(3px, 0); }
+  75% { clip-path: inset(85% 0 2% 0); transform: translate(-2px, 0); }
+  90%, 100% { opacity: 0; }
+}
+.ic-tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 248, 0.6);
+  animation: ic-tagline 0.5s 0.55s ease-out backwards;
+}
+@keyframes ic-tagline { from { opacity: 0; letter-spacing: 0.9em; } }
+
+.ic-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #7ef6f8 35%, rgba(25, 203, 208, 0.4) 70%);
+  opacity: 0;
+  animation: ic-flash 0.5s 0.98s ease-out forwards;
+}
+@keyframes ic-flash { 20% { opacity: 0.85; } 100% { opacity: 0; } }

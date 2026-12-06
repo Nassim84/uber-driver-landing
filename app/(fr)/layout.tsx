@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { inter, sora } from "../fonts";
 import "../globals.css";
+import "../intros.css";
+import { ActiveIntro } from "@/components/intros";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://ndrive.fr"),
@@ -72,6 +74,7 @@ export default function RootLayout({
 			className={`${inter.variable} ${sora.variable} bg-background light`}
 		>
 			<body className="font-sans antialiased">
+				<ActiveIntro locale="fr" />
 				{children}
 			</body>
 		</html>
