@@ -1,18 +1,7 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import { DESTINATIONS } from "@/lib/destinations"
-
-const NAV = [
-  { label: "Accueil", href: "/#accueil" },
-  { label: "Demande de devis", href: "/#devis" },
-  { label: "Notre priorité", href: "/#priorite" },
-  { label: "Destinations", href: "/#destinations" },
-  { label: "Avis", href: "/#avis" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
-  { label: "Mentions légales", href: "/mentions-legales" },
-  { label: "Confidentialité", href: "/politique-de-confidentialite" },
-]
+import { getDestinations } from "@/lib/destinations"
+import { anchorHref, getDictionary, HOME_PATH, type Locale } from "@/lib/i18n"
 
 const CONTACT = [
   { label: "Avignon, 84000", href: null },
@@ -21,28 +10,37 @@ const CONTACT = [
   { label: "ndrive.fr", href: "https://ndrive.fr" },
 ]
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
+  const dict = getDictionary(locale)
+  const t = dict.footer
+  const home = HOME_PATH[locale]
+  const destinations = getDestinations(locale)
+  // Les pages légales n'existent qu'en français
+  const nav = [
+    ...dict.nav.items.map((item) => ({ label: item.label, href: anchorHref(locale, item.anchor) })),
+    { label: t.legal, href: "/mentions-legales" },
+    { label: t.privacy, href: "/politique-de-confidentialite" },
+  ]
+
   return (
     <footer className="border-t border-border bg-card/60">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div
+        className={`mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:px-8 ${destinations.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+      >
         <div>
-          <a href="/" className="flex items-center font-display text-2xl font-bold">
+          <Link href={home} className="flex items-center font-display text-2xl font-bold">
             <span className="text-foreground">N-</span>
             <span className="text-primary">drive</span>
-          </a>
+          </Link>
           <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Chauffeur privé disponible 24h/24 et 7j/7 pour tous vos déplacements :
-            aéroports, trajets professionnels ou personnels. Un service fiable, ponctuel et
-            sur mesure, pensé pour votre confort.
-          </p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">{t.tagline}</p>
         </div>
 
         <div>
-          <h3 className="font-display text-sm font-semibold uppercase tracking-wide">Navigation</h3>
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wide">{t.navTitle}</h3>
           <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
           <ul className="mt-5 grid gap-y-3 text-sm">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary">
                   <ChevronRight className="size-3.5 text-primary" />
@@ -53,23 +51,25 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h3 className="font-display text-sm font-semibold uppercase tracking-wide">Destinations</h3>
-          <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
-          <ul className="mt-5 grid gap-3 text-sm">
-            {DESTINATIONS.map((d) => (
-              <li key={d.slug}>
-                <Link href={`/${d.slug}`} className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary">
-                  <ChevronRight className="size-3.5 text-primary" />
-                  {d.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {destinations.length > 0 && (
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wide">{t.destinationsTitle}</h3>
+            <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
+            <ul className="mt-5 grid gap-3 text-sm">
+              {destinations.map((d) => (
+                <li key={d.slug}>
+                  <Link href={d.path} className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary">
+                    <ChevronRight className="size-3.5 text-primary" />
+                    {d.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div>
-          <h3 className="font-display text-sm font-semibold uppercase tracking-wide">Contact</h3>
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wide">{t.contactTitle}</h3>
           <div className="mt-4 h-1 w-16 rounded-full bg-primary" />
           <ul className="mt-5 grid gap-3 text-sm">
             {CONTACT.map((item) => (
@@ -90,8 +90,8 @@ export function SiteFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} N-drive — Tous droits réservés.</p>
-          <p>Chauffeur privé VTC · Provence-Alpes-Côte d’Azur</p>
+          <p>© {new Date().getFullYear()} N-drive — {t.rights}</p>
+          <p>{t.bottom}</p>
         </div>
       </div>
     </footer>

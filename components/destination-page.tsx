@@ -8,78 +8,88 @@ import { QuoteSection } from "@/components/quote-section";
 import { Reviews } from "@/components/reviews";
 import { Contact } from "@/components/contact";
 import { SiteFooter } from "@/components/site-footer";
-import { DESTINATIONS, getDestination } from "@/lib/destinations";
+import { destinationPath, getDestination, getDestinations } from "@/lib/destinations";
+import { getDictionary, HOME_PATH, type Locale } from "@/lib/i18n";
 
-type Props = { params: Promise<{ slug: string }> };
+const SITE_URL = "https://ndrive.fr";
+const OTHER: Record<Locale, Locale> = { fr: "en", en: "fr" };
 
-// Seules les pages listées dans lib/destinations.ts existent, le reste renvoie une 404
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-	return DESTINATIONS.map((d) => ({ slug: d.slug }));
+/** Chemins de la page dans chaque langue où elle existe, pour les balises hreflang */
+function languagePaths(locale: Locale, slug: string, alternate?: string) {
+	const paths: Partial<Record<Locale, string>> = { [locale]: destinationPath(locale, slug) };
+	if (alternate) paths[OTHER[locale]] = destinationPath(OTHER[locale], alternate);
+	return paths;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const destination = getDestination((await params).slug);
+export function destinationMetadata(locale: Locale, slug: string): Metadata {
+	const destination = getDestination(slug, locale);
 	if (!destination) return {};
 
-	const url = `/${destination.slug}`;
+	const t = getDictionary(locale).destinationPage;
+	const url = destinationPath(locale, destination.slug);
+	const paths = languagePaths(locale, destination.slug, destination.alternate);
 	return {
 		title: destination.title,
 		description: destination.description,
-		alternates: { canonical: url },
+		alternates: {
+			canonical: url,
+			// Sans équivalent dans l'autre langue, pas de hreflang : la page reste seule
+			...(destination.alternate && {
+				languages: { ...paths, "x-default": paths.fr },
+			}),
+		},
 		openGraph: {
 			type: "website",
-			locale: "fr_FR",
+			locale: t.ogLocale,
 			siteName: "N-drive",
 			url,
 			title: `${destination.title} | N-drive`,
 			description: destination.description,
-			images: [
-				{
-					url: "/images/og-image.jpg",
-					width: 1200,
-					height: 630,
-					alt: "Berline de chauffeur privé N-drive",
-				},
-			],
+			images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: t.ogImageAlt }],
 		},
 	};
 }
 
-export default async function DestinationPage({ params }: Props) {
-	const destination = getDestination((await params).slug);
+export function DestinationPage({ locale, slug }: { locale: Locale; slug: string }) {
+	const destination = getDestination(slug, locale);
 	if (!destination) notFound();
 
-	const url = `https://ndrive.fr/${destination.slug}`;
+	const t = getDictionary(locale).destinationPage;
+	const home = HOME_PATH[locale];
+	const url = `${SITE_URL}${destinationPath(locale, destination.slug)}`;
+	const alternateHref = destination.alternate
+		? destinationPath(OTHER[locale], destination.alternate)
+		: undefined;
+
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@graph": [
 			{
 				"@type": "BreadcrumbList",
 				itemListElement: [
-					{ "@type": "ListItem", position: 1, name: "Accueil", item: "https://ndrive.fr/" },
+					{ "@type": "ListItem", position: 1, name: t.home, item: `${SITE_URL}${home}` },
 					{ "@type": "ListItem", position: 2, name: destination.h1, item: url },
 				],
 			},
 			{
 				"@type": "Service",
 				name: destination.h1,
-				serviceType: "Chauffeur privé VTC",
+				serviceType: t.serviceType,
 				description: destination.description,
 				url,
+				inLanguage: locale,
 				areaServed: { "@type": "City", name: destination.name },
 				provider: {
 					"@type": "LocalBusiness",
-					"@id": "https://ndrive.fr/#business",
+					"@id": `${SITE_URL}/#business`,
 					name: "N-drive",
 					telephone: "+33767603284",
-					url: "https://ndrive.fr/",
+					url: `${SITE_URL}/`,
 				},
 			},
 		],
 	};
-	const others = DESTINATIONS.filter((d) => d.slug !== destination.slug);
+	const others = getDestinations(locale).filter((d) => d.slug !== destination.slug);
 
 	return (
 		<div className="min-h-screen bg-background text-foreground">
@@ -87,7 +97,7 @@ export default async function DestinationPage({ params }: Props) {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
-			<SiteHeader />
+			<SiteHeader locale={locale} alternateHref={alternateHref} />
 			<main>
 				<section className="relative isolate overflow-hidden">
 					<div className="absolute inset-0 -z-10">
@@ -104,11 +114,11 @@ export default async function DestinationPage({ params }: Props) {
 					</div>
 
 					<div className="mx-auto max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
-						<nav aria-label="Fil d’Ariane" className="text-sm text-muted-foreground">
+						<nav aria-label={t.breadcrumbLabel} className="text-sm text-muted-foreground">
 							<ol className="flex flex-wrap items-center gap-1.5">
 								<li>
-									<Link href="/" className="transition-colors hover:text-primary">
-										Accueil
+									<Link href={home} className="transition-colors hover:text-primary">
+										{t.home}
 									</Link>
 								</li>
 								<li aria-hidden="true">
@@ -131,7 +141,7 @@ export default async function DestinationPage({ params }: Props) {
 									href="#devis"
 									className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5"
 								>
-									Demander un devis gratuit
+									{t.cta}
 									<ArrowRight className="size-5" />
 								</a>
 								<a
@@ -162,7 +172,7 @@ export default async function DestinationPage({ params }: Props) {
 						</div>
 
 						<aside className="h-fit rounded-2xl border border-border bg-background p-6 sm:p-8">
-							<h2 className="font-display text-lg font-semibold">Lieux desservis</h2>
+							<h2 className="font-display text-lg font-semibold">{t.placesTitle}</h2>
 							<ul className="mt-5 grid gap-3">
 								{destination.places.map((place) => (
 									<li key={place} className="flex items-start gap-3 text-sm text-foreground/90">
@@ -178,40 +188,41 @@ export default async function DestinationPage({ params }: Props) {
 								</p>
 							)}
 							<p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
-								Chaque trajet fait l’objet d’un devis gratuit : le prix vous est
-								annoncé avant la course.
+								{t.quoteNote}
 							</p>
 						</aside>
 					</div>
 				</section>
 
-				<QuoteSection />
-				<Reviews />
+				<QuoteSection locale={locale} />
+				<Reviews locale={locale} />
 
-				<section className="py-20 lg:py-24">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-						<h2 className="text-center font-display text-2xl font-bold tracking-tight sm:text-3xl">
-							Nos autres destinations
-						</h2>
-						<ul className="mt-10 flex flex-wrap justify-center gap-3">
-							{others.map((d) => (
-								<li key={d.slug}>
-									<Link
-										href={`/${d.slug}`}
-										className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-									>
-										<MapPin className="size-4 text-primary" />
-										{d.name}
-									</Link>
-								</li>
-							))}
-						</ul>
-					</div>
-				</section>
+				{others.length > 0 && (
+					<section className="py-20 lg:py-24">
+						<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+							<h2 className="text-center font-display text-2xl font-bold tracking-tight sm:text-3xl">
+								{t.othersTitle}
+							</h2>
+							<ul className="mt-10 flex flex-wrap justify-center gap-3">
+								{others.map((d) => (
+									<li key={d.slug}>
+										<Link
+											href={d.path}
+											className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+										>
+											<MapPin className="size-4 text-primary" />
+											{d.name}
+										</Link>
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				)}
 
-				<Contact />
+				<Contact locale={locale} />
 			</main>
-			<SiteFooter />
+			<SiteFooter locale={locale} />
 		</div>
 	);
 }

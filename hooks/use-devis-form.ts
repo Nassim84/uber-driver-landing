@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { validateDevis, submitDevis, type DevisData } from "@/lib/devis";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function useDevisForm() {
+export function useDevisForm(locale: Locale = "fr") {
+	const errors = getDictionary(locale).quote.errors;
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [submitted, setSubmitted] = useState(false);
@@ -26,7 +28,7 @@ export function useDevisForm() {
 
 		const validationError = validateDevis(data);
 		if (validationError) {
-			setError(validationError);
+			setError(errors[validationError]);
 			return;
 		}
 
@@ -36,9 +38,7 @@ export function useDevisForm() {
 			setSubmitted(true);
 		} catch (err) {
 			console.error("❌ Erreur envoi devis:", err);
-			setError(
-				"❌ Une erreur est survenue lors de l'envoi du devis. Réessayez ou appelez-nous directement.",
-			);
+			setError(errors.network);
 		} finally {
 			setLoading(false);
 		}

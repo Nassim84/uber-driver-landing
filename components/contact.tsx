@@ -1,6 +1,9 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { getDictionary, type Locale } from "@/lib/i18n"
 
-export function Contact() {
+export function Contact({ locale = "fr" }: { locale?: Locale }) {
+  const t = getDictionary(locale).contact
+
   return (
     <section id="contact" className="scroll-mt-20 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -9,10 +12,10 @@ export function Contact() {
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <span className="text-sm font-semibold tracking-wide text-primary uppercase">
-                Contact
+                {t.eyebrow}
               </span>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-                Disponible 24h/24 et 7j/7 pour répondre à vos appels
+                {t.title}
               </h2>
               <a
                 href="tel:+33767603284"
@@ -26,23 +29,23 @@ export function Contact() {
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5"
                 >
                   <Phone className="size-5" />
-                  Appeler maintenant
+                  {t.callNow}
                 </a>
                 <a
                   href="#devis"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-7 py-3.5 text-base font-semibold text-foreground transition-colors hover:bg-background"
                 >
-                  Demander un devis
+                  {t.quote}
                 </a>
               </div>
             </div>
 
             <ul className="grid gap-4">
               {[
-                { icon: MapPin, label: "Zone", value: "Avignon, 84000 · Provence-Alpes-Côte d’Azur" },
-                { icon: Phone, label: "Téléphone", value: "+33 7 67 60 32 84", href: "tel:+33767603284" },
-                { icon: Mail, label: "Email", value: "ned.driver84@gmail.com", href: "mailto:ned.driver84@gmail.com" },
-                { icon: Clock, label: "Disponibilité", value: "24h/24 · 7j/7" },
+                { icon: MapPin, label: t.zoneLabel, value: t.zoneValue },
+                { icon: Phone, label: t.phoneLabel, value: "+33 7 67 60 32 84", href: "tel:+33767603284" },
+                { icon: Mail, label: t.emailLabel, value: "ned.driver84@gmail.com", href: "mailto:ned.driver84@gmail.com" },
+                { icon: Clock, label: t.availabilityLabel, value: t.availabilityValue },
               ].map((item) => (
                 <li
                   key={item.label}

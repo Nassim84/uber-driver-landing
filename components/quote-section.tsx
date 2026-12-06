@@ -9,9 +9,14 @@ import {
 	AlertCircle,
 } from "lucide-react";
 import { useDevisForm } from "@/hooks/use-devis-form";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function QuoteSection() {
-	const { loading, error, submitted, handleSubmit, reset } = useDevisForm();
+const FEATURE_ICONS = [PlaneTakeoff, MapPin, CheckCircle2, CheckCircle2];
+
+export function QuoteSection({ locale = "fr" }: { locale?: Locale }) {
+	const t = getDictionary(locale).quote;
+	const { loading, error, submitted, handleSubmit, reset } =
+		useDevisForm(locale);
 
 	function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
@@ -25,32 +30,27 @@ export function QuoteSection() {
 				<div>
 					<span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">
 						<Sparkles className="size-4" />
-						Obtenez un devis
+						{t.eyebrow}
 					</span>
 					<h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-						Service VTC fiable et ponctuel
+						{t.title}
 					</h2>
 					<p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground text-pretty">
-						Zakaria, votre chauffeur VTC expérimenté, vous accompagne dans tous
-						vos déplacements en Provence-Alpes-Côte d'Azur et ses alentours.
-						Réservez simplement, profitez d'un service premium, d'un véhicule
-						propre et confortable, et d'une ponctualité sans faille.
+						{t.text}
 					</p>
 
 					<ul className="mt-8 grid gap-4 sm:grid-cols-2">
-						{[
-							{ icon: PlaneTakeoff, text: "Transferts aéroports & gares" },
-							{ icon: MapPin, text: "Trajets pros & personnels" },
-							{ icon: CheckCircle2, text: "Véhicule propre & confortable" },
-							{ icon: CheckCircle2, text: "Sur mesure et bienveillant" },
-						].map((item) => (
-							<li key={item.text} className="flex items-center gap-3">
-								<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
-									<item.icon className="size-5" />
-								</span>
-								<span className="text-sm text-foreground/90">{item.text}</span>
-							</li>
-						))}
+						{t.features.map((text, i) => {
+							const Icon = FEATURE_ICONS[i];
+							return (
+								<li key={text} className="flex items-center gap-3">
+									<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+										<Icon className="size-5" />
+									</span>
+									<span className="text-sm text-foreground/90">{text}</span>
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 
@@ -59,26 +59,25 @@ export function QuoteSection() {
 					<div className="absolute -inset-3 -z-10 rounded-3xl bg-primary/10 blur-2xl" />
 					<div className="rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8">
 						<h3 className="font-display text-xl font-bold">
-							Demander un devis pour votre{" "}
-							<span className="text-primary">trajet</span>
+							{t.formTitleStart}{" "}
+							<span className="text-primary">{t.formTitleHighlight}</span>
 						</h3>
 
 						{submitted ? (
 							<div className="mt-8 flex flex-col items-center gap-4 rounded-xl border border-primary/25 bg-primary/8 py-10 text-center">
 								<CheckCircle2 className="size-12 text-primary" />
 								<p className="font-display text-lg font-semibold">
-									Demande envoyée !
+									{t.successTitle}
 								</p>
 								<p className="max-w-xs text-sm text-muted-foreground">
-									Merci, nous revenons vers vous très rapidement pour confirmer
-									votre trajet.
+									{t.successText}
 								</p>
 								<button
 									type="button"
 									onClick={reset}
 									className="mt-2 text-sm font-semibold text-primary hover:underline"
 								>
-									Faire une nouvelle demande
+									{t.newRequest}
 								</button>
 							</div>
 						) : (
@@ -92,42 +91,42 @@ export function QuoteSection() {
 
 								<div className="grid gap-4 sm:grid-cols-2">
 									<Field
-										label="Nom"
+										label={t.fields.name.label}
 										name="nom"
-										placeholder="Votre nom"
+										placeholder={t.fields.name.placeholder}
 										required
 									/>
 									<Field
-										label="Email"
+										label={t.fields.email.label}
 										name="email"
 										type="email"
-										placeholder="vous@email.com"
+										placeholder={t.fields.email.placeholder}
 										required
 									/>
 								</div>
 								<Field
-									label="Téléphone"
+									label={t.fields.phone.label}
 									name="tel"
 									type="tel"
-									placeholder="06 12 34 56 78"
+									placeholder={t.fields.phone.placeholder}
 									required
 								/>
 								<div className="grid gap-4 sm:grid-cols-2">
 									<Field
-										label="Lieu de départ"
+										label={t.fields.from.label}
 										name="depart"
-										placeholder="Avignon…"
+										placeholder={t.fields.from.placeholder}
 										required
 									/>
 									<Field
-										label="Lieu d'arrivée"
+										label={t.fields.to.label}
 										name="arrivee"
-										placeholder="Aéroport Marseille…"
+										placeholder={t.fields.to.placeholder}
 										required
 									/>
 								</div>
 								<Field
-									label="Date et heure"
+									label={t.fields.date.label}
 									name="date"
 									type="datetime-local"
 									required
@@ -137,14 +136,16 @@ export function QuoteSection() {
 										htmlFor="message"
 										className="mb-1.5 block text-sm font-medium text-foreground/90"
 									>
-										Message{" "}
-										<span className="text-muted-foreground">(facultatif)</span>
+										{t.fields.message.label}{" "}
+										<span className="text-muted-foreground">
+											{t.fields.message.optional}
+										</span>
 									</label>
 									<textarea
 										id="message"
 										name="message"
 										rows={3}
-										placeholder="Nombre de passagers, bagages, précisions…"
+										placeholder={t.fields.message.placeholder}
 										className="w-full resize-none rounded-lg border border-input bg-background/50 px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/30"
 									/>
 								</div>
@@ -153,15 +154,15 @@ export function QuoteSection() {
 									disabled={loading}
 									className="w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
 								>
-									{loading ? "Envoi en cours…" : "Demander un devis"}
+									{loading ? t.sending : t.submit}
 								</button>
 								<p className="text-center text-xs leading-relaxed text-muted-foreground">
-									Vos informations servent uniquement à traiter votre demande.{" "}
+									{t.privacyNote}{" "}
 									<a
 										href="/politique-de-confidentialite"
 										className="underline transition-colors hover:text-primary"
 									>
-										En savoir plus
+										{t.privacyLink}
 									</a>
 								</p>
 							</form>

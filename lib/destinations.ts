@@ -1,5 +1,9 @@
+import type { Locale } from "@/lib/i18n";
+
 export type Destination = {
 	slug: string;
+	/** Slug de la même page dans l’autre langue, pour les balises hreflang */
+	alternate?: string;
 	/** Nom court pour les liens et les cartes */
 	name: string;
 	/** Balise <title>, complétée par « | N-drive » via le layout */
@@ -18,6 +22,7 @@ export type Destination = {
 export const DESTINATIONS: Destination[] = [
 	{
 		slug: "vtc-avignon",
+		alternate: "private-driver-avignon",
 		name: "Avignon",
 		title: "VTC Avignon : chauffeur privé 24h/24",
 		description:
@@ -54,6 +59,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-gare-tgv-avignon",
+		alternate: "avignon-tgv-station-transfer",
 		name: "Gare TGV d’Avignon",
 		title: "VTC gare TGV Avignon : chauffeur à l’arrivée de votre train",
 		description:
@@ -89,6 +95,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "transfert-aeroport-marseille",
+		alternate: "marseille-airport-transfer",
 		name: "Aéroport Marseille Provence",
 		title: "Transfert aéroport Marseille depuis Avignon en VTC",
 		description:
@@ -123,6 +130,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-aix-en-provence",
+		alternate: "private-driver-aix-en-provence",
 		name: "Aix-en-Provence",
 		title: "VTC Aix-en-Provence : chauffeur privé depuis Avignon",
 		description:
@@ -152,6 +160,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-marseille",
+		alternate: "private-driver-marseille",
 		name: "Marseille",
 		title: "VTC Avignon Marseille : chauffeur privé",
 		description:
@@ -182,6 +191,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-nimes",
+		alternate: "private-driver-nimes",
 		name: "Nîmes",
 		title: "VTC Nîmes : chauffeur privé depuis Avignon",
 		description:
@@ -212,6 +222,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-arles",
+		alternate: "private-driver-arles",
 		name: "Arles",
 		title: "VTC Arles : chauffeur privé depuis Avignon",
 		description:
@@ -242,6 +253,7 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-montpellier",
+		alternate: "private-driver-montpellier",
 		name: "Montpellier",
 		title: "VTC Montpellier : chauffeur privé depuis Avignon",
 		description:
@@ -272,6 +284,282 @@ export const DESTINATIONS: Destination[] = [
 	},
 ];
 
-export function getDestination(slug: string) {
-	return DESTINATIONS.find((d) => d.slug === slug);
+// Pages anglaises, servies sous /en/…
+export const DESTINATIONS_EN: Destination[] = [
+	{
+		slug: "private-driver-avignon",
+		alternate: "vtc-avignon",
+		name: "Avignon",
+		title: "Private Driver in Avignon, Available 24/7",
+		description:
+			"Private driver in Avignon, 24/7: city centre, TGV station, airports, Le Pontet, Villeneuve-lès-Avignon. Free quote and quick call-back.",
+		h1: "Private Driver in Avignon",
+		intro:
+			"Based in Avignon, N-drive drives you anywhere in the city and the surrounding area, day and night. A local driver who knows every street of the City of Popes, a clean and comfortable car, and a price confirmed before you set off.",
+		image: "/images/avignon.webp",
+		imageAlt: "Pont d’Avignon and the Palais des Papes at sunset",
+		sections: [
+			{
+				title: "A local driver, available around the clock",
+				text: "Business meeting, evening out, dinner or a very early departure: Zakaria picks you up at the address of your choice, inside the city walls or in the outskirts. The narrow streets of the historic centre hold no secrets for him.",
+			},
+			{
+				title: "Stations, airports and nearby cities",
+				text: "From Avignon, N-drive takes you to the TGV station, Avignon Centre station, Avignon-Provence airport and Marseille Provence airport, as well as Aix-en-Provence, Nîmes, Arles and Montpellier.",
+			},
+			{
+				title: "During the Avignon Festival",
+				text: "In July, driving and parking in town gets difficult. Book your driver for your shows and evenings: you are dropped off as close as possible and picked up at the agreed time.",
+			},
+		],
+		places: [
+			"Historic centre (inside the walls)",
+			"Avignon Centre station",
+			"Avignon TGV station",
+			"Avignon-Provence airport",
+			"Le Pontet",
+			"Villeneuve-lès-Avignon",
+			"Montfavet",
+			"Les Angles",
+		],
+	},
+	{
+		slug: "avignon-tgv-station-transfer",
+		alternate: "vtc-gare-tgv-avignon",
+		name: "Avignon TGV station",
+		title: "Avignon TGV Station Transfer: Your Driver Meets Your Train",
+		description:
+			"Private driver at Avignon TGV station: pick-up when your train arrives, free waiting if it is delayed, transfers to Avignon city centre and across Provence.",
+		h1: "Private Driver at Avignon TGV Station",
+		intro:
+			"Avignon TGV station lies a few kilometres south of the city centre. When you step off the train, your N-drive driver is waiting and takes you straight to your destination, luggage included.",
+		image: "/images/hero-car.webp",
+		imageAlt: "N-drive private driver sedan",
+		sections: [
+			{
+				title: "Train running late? No extra charge",
+				text: "Your driver follows your train’s arrival time and waits for you at no extra cost if it is delayed. No need to look for a taxi or queue outside the station.",
+			},
+			{
+				title: "To the city centre and across Provence",
+				text: "From the TGV station, N-drive takes you to central Avignon, Le Pontet or Villeneuve-lès-Avignon, but also to Arles, Nîmes, Aix-en-Provence or the villages of the Luberon and Vaucluse.",
+			},
+			{
+				title: "For your departures too",
+				text: "Catching an early train? Book the day before: your driver picks you up at your home or hotel and drops you off in front of the station, on time.",
+			},
+		],
+		places: [
+			"Avignon TGV station",
+			"Avignon Centre station",
+			"Avignon city centre",
+			"Hotels in Greater Avignon",
+			"Le Pontet",
+			"Villeneuve-lès-Avignon",
+		],
+		travel: "TGV station → central Avignon: about 10 to 15 minutes, depending on traffic.",
+	},
+	{
+		slug: "marseille-airport-transfer",
+		alternate: "transfert-aeroport-marseille",
+		name: "Marseille Provence Airport",
+		title: "Marseille Airport Transfer from Avignon by Private Driver",
+		description:
+			"Private transfer between Avignon and Marseille Provence Airport (Marignane): punctual driver, flight tracking, free waiting if your flight is delayed. Free quote.",
+		h1: "Private Transfer Avignon – Marseille Provence Airport",
+		intro:
+			"Catch your flight at Marseille Provence without the stress: N-drive drives you from Avignon to the terminal and picks you up when you come back. No long-stay parking, no shuttle with connections.",
+		image: "/images/aeroport.webp",
+		imageAlt: "Airport terminal with a plane taking off",
+		sections: [
+			{
+				title: "On time, stress-free",
+				text: "Your driver sets the pick-up time based on your flight and the traffic, so you arrive early at Terminal 1 or Terminal 2. Very early flights included: the service runs 24/7.",
+			},
+			{
+				title: "On your return, your driver is waiting",
+				text: "Your driver tracks your flight. If it is delayed, they wait at no extra cost and meet you at arrivals, ready to load your luggage.",
+			},
+			{
+				title: "Families and pets welcome",
+				text: "A child seat is available and pets are welcome: just mention it in your quote request.",
+			},
+		],
+		places: [
+			"Marseille Provence Airport – Terminal 1",
+			"Marseille Provence Airport – Terminal 2",
+			"Avignon and surroundings",
+			"Avignon TGV station",
+			"Aix-en-Provence",
+		],
+		travel: "Avignon → Marseille Provence Airport: about 1 hour, depending on traffic.",
+	},
+	{
+		slug: "private-driver-aix-en-provence",
+		alternate: "vtc-aix-en-provence",
+		name: "Aix-en-Provence",
+		title: "Private Driver Avignon – Aix-en-Provence",
+		description:
+			"Private driver between Avignon and Aix-en-Provence: Aix TGV station, city centre, business trips and evenings out. Available 24/7, free quote.",
+		h1: "Private Driver Avignon – Aix-en-Provence",
+		intro:
+			"Business meeting, a train at Aix TGV station or an evening on the Cours Mirabeau: N-drive connects Avignon and Aix-en-Provence in complete peace of mind, with a punctual and discreet driver.",
+		image: "/images/aix.webp",
+		imageAlt: "Cours Mirabeau and the Rotonde fountain in Aix-en-Provence",
+		sections: [
+			{
+				title: "Business trips",
+				text: "Work or take your calls during the ride. Your driver drops you off right at your meeting, in a business park or in the city centre, and brings you back at the agreed time.",
+			},
+			{
+				title: "Aix-en-Provence TGV station",
+				text: "Aix TGV station, on the Arbois plateau, is about fifteen kilometres from the city centre. Your driver drops you off or picks you up there, whatever the time.",
+			},
+		],
+		places: [
+			"City centre and Cours Mirabeau",
+			"Aix-en-Provence TGV station",
+			"Aix-les-Milles business park",
+			"Marseille Provence Airport",
+		],
+		travel: "Avignon → Aix-en-Provence: about 1 hour, depending on traffic.",
+	},
+	{
+		slug: "private-driver-marseille",
+		alternate: "vtc-marseille",
+		name: "Marseille",
+		title: "Private Driver Avignon – Marseille",
+		description:
+			"Private driver between Avignon and Marseille: Saint-Charles station, Old Port, cruise terminal, airport. Available 24/7, price confirmed in advance.",
+		h1: "Private Driver Avignon – Marseille",
+		intro:
+			"Saint-Charles station, the Old Port, a business meeting or boarding at the cruise terminal: N-drive drives you from Avignon to Marseille, door to door, with no changes and no parking to find.",
+		image: "/images/marseille.webp",
+		imageAlt: "Marseille Old Port and Notre-Dame-de-la-Garde",
+		sections: [
+			{
+				title: "Cruises departing from Marseille",
+				text: "Boarding a cruise in Marseille? Your driver drops you off at the cruise terminal with your luggage, and can pick you up when you return.",
+			},
+			{
+				title: "Saint-Charles station and the city centre",
+				text: "A train connection, a match at the Vélodrome or dinner at the Old Port: a direct and comfortable ride, day or night.",
+			},
+		],
+		places: [
+			"Marseille Saint-Charles station",
+			"Old Port (Vieux-Port)",
+			"Marseille cruise terminal",
+			"Orange Vélodrome",
+			"Marseille Provence Airport",
+		],
+		travel: "Avignon → central Marseille: about 1 hour 15 minutes, depending on traffic.",
+	},
+	{
+		slug: "private-driver-nimes",
+		alternate: "vtc-nimes",
+		name: "Nîmes",
+		title: "Private Driver Avignon – Nîmes",
+		description:
+			"Private driver between Avignon and Nîmes: Nîmes Centre station, Nîmes Pont-du-Gard station, Nîmes-Garons airport, the Arena. Available 24/7, free quote.",
+		h1: "Private Driver Avignon – Nîmes",
+		intro:
+			"Less than an hour from Avignon, Nîmes is a destination our clients often ask for. N-drive takes you there for your meetings, trains and outings, one way or return.",
+		image: "/images/nimes.webp",
+		imageAlt: "The Roman arena of Nîmes",
+		sections: [
+			{
+				title: "Nîmes stations and airport",
+				text: "Nîmes Centre station, Nîmes Pont-du-Gard station or Nîmes-Garons airport: your driver drops you off on time and waits for you at no extra cost if you are delayed.",
+			},
+			{
+				title: "Outings and events",
+				text: "A show at the Arena, the feria or dinner in town: enjoy your evening, your driver takes care of the ride home.",
+			},
+		],
+		places: [
+			"Nîmes Centre station",
+			"Nîmes Pont-du-Gard station",
+			"Nîmes-Garons airport",
+			"Arena of Nîmes",
+			"Pont du Gard",
+		],
+		travel: "Avignon → Nîmes: about 45 minutes, depending on traffic.",
+	},
+	{
+		slug: "private-driver-arles",
+		alternate: "vtc-arles",
+		name: "Arles",
+		title: "Private Driver Avignon – Arles",
+		description:
+			"Private driver between Avignon and Arles: Arles station, historic centre, the Camargue, Les Rencontres photography festival. Available 24/7, free quote.",
+		h1: "Private Driver Avignon – Arles",
+		intro:
+			"Roman arena, ancient theatre, Les Rencontres d’Arles or the gateway to the Camargue: N-drive takes you from Avignon to Arles and brings you back whenever suits you.",
+		image: "/images/hero-car.webp",
+		imageAlt: "N-drive private driver sedan",
+		sections: [
+			{
+				title: "Sightseeing and day trips",
+				text: "Discover Arles and the Camargue without worrying about the road or parking. Your driver drops you off in the heart of the town and comes back for you at the agreed time.",
+			},
+			{
+				title: "Arles station and connections",
+				text: "To reach Arles station, or Avignon TGV station from Arles, book a direct ride with no waiting.",
+			},
+		],
+		places: [
+			"Historic centre of Arles",
+			"Arles station",
+			"Roman arena and ancient theatre",
+			"LUMA Arles",
+			"The Camargue",
+		],
+		travel: "Avignon → Arles: about 40 minutes, depending on traffic.",
+	},
+	{
+		slug: "private-driver-montpellier",
+		alternate: "vtc-montpellier",
+		name: "Montpellier",
+		title: "Private Driver Avignon – Montpellier",
+		description:
+			"Private driver between Avignon and Montpellier: Saint-Roch station, Montpellier Sud de France station, Montpellier Méditerranée airport. Available 24/7, free quote.",
+		h1: "Private Driver Avignon – Montpellier",
+		intro:
+			"A flight from Montpellier, a train at Sud de France or a business meeting: N-drive connects Avignon and Montpellier with a direct and comfortable ride.",
+		image: "/images/montpellier.webp",
+		imageAlt: "Place de la Comédie in Montpellier",
+		sections: [
+			{
+				title: "Montpellier Méditerranée Airport",
+				text: "Your driver drops you off at the terminal on time, and waits for you on your return even if your flight is delayed, at no extra cost.",
+			},
+			{
+				title: "Montpellier stations",
+				text: "Saint-Roch station in the city centre or Montpellier Sud de France station: a direct transfer, no changes, with your luggage.",
+			},
+		],
+		places: [
+			"Montpellier Saint-Roch station",
+			"Montpellier Sud de France station",
+			"Montpellier Méditerranée Airport",
+			"Place de la Comédie",
+			"Odysseum",
+		],
+		travel: "Avignon → Montpellier: about 1 hour 10 minutes, depending on traffic.",
+	},
+];
+
+const BY_LOCALE: Record<Locale, Destination[]> = { fr: DESTINATIONS, en: DESTINATIONS_EN };
+
+export function destinationPath(locale: Locale, slug: string) {
+	return locale === "fr" ? `/${slug}` : `/${locale}/${slug}`;
+}
+
+export function getDestinations(locale: Locale) {
+	return BY_LOCALE[locale].map((d) => ({ ...d, path: destinationPath(locale, d.slug) }));
+}
+
+export function getDestination(slug: string, locale: Locale = "fr") {
+	return BY_LOCALE[locale].find((d) => d.slug === slug);
 }

@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
-import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
+import { inter, sora } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://ndrive.fr"),

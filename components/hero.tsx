@@ -1,14 +1,19 @@
 import Image from "next/image"
 import { ArrowRight, Clock, Phone, ShieldCheck, Star } from "lucide-react"
+import { getDictionary, type Locale } from "@/lib/i18n"
 
-export function Hero() {
+const STAT_ICONS = [Clock, ShieldCheck, Star]
+
+export function Hero({ locale = "fr" }: { locale?: Locale }) {
+  const t = getDictionary(locale).hero
+
   return (
     <section id="accueil" className="relative isolate overflow-hidden">
       {/* Background image */}
       <div className="absolute inset-0 -z-10">
         <Image
           src="/images/hero-car.webp"
-          alt="Berline noire de luxe N-drive la nuit en ville"
+          alt={t.imageAlt}
           fill
           priority
           sizes="100vw"
@@ -25,17 +30,15 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
-            Disponible 24h/24 · 7j/7
+            {t.badge}
           </span>
 
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Chauffeur privé VTC <span className="text-primary">à Avignon</span>
+            {t.titleStart} <span className="text-primary">{t.titleHighlight}</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            Transferts aéroports et gares TGV, trajets professionnels ou personnels dans
-            toute la Provence. Un service VTC fiable, ponctuel et sur mesure, pensé pour
-            votre confort.
+            {t.text}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -43,7 +46,7 @@ export function Hero() {
               href="#devis"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5"
             >
-              Demander un devis
+              {t.cta}
               <ArrowRight className="size-5" />
             </a>
             <a
@@ -56,17 +59,16 @@ export function Hero() {
           </div>
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6">
-            {[
-              { icon: Clock, label: "Ponctualité", value: "100%" },
-              { icon: ShieldCheck, label: "Trajets sécurisés", value: "Pro" },
-              { icon: Star, label: "Avis Google", value: "5,0/5" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1">
-                <stat.icon className="size-5 text-primary" />
-                <dd className="font-display text-2xl font-bold">{stat.value}</dd>
-                <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-              </div>
-            ))}
+            {t.stats.map((stat, i) => {
+              const Icon = STAT_ICONS[i]
+              return (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <Icon className="size-5 text-primary" />
+                  <dd className="font-display text-2xl font-bold">{stat.value}</dd>
+                  <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+                </div>
+              )
+            })}
           </dl>
         </div>
       </div>
