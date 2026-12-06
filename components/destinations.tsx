@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState, type ComponentProps } from "react"
+import { useEffect, useState, ViewTransition, type ComponentProps, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 import { getDictionary, type Locale } from "@/lib/i18n"
 
@@ -42,15 +42,47 @@ function CityCard({ href, ...props }: { href?: string } & ComponentProps<"div">)
   return <div tabIndex={0} {...props} />
 }
 
+/** Nom partagé avec l'image de fond de la page ville : la photo s'y transforme au clic */
+function photoName(href?: string) {
+  return href ? `dest-${href.split("/").pop()}` : undefined
+}
+
+/**
+ * Photo d'une carte. Seule la version affichée (ordinateur ou mobile) reçoit le nom de transition :
+ * deux éléments visibles avec le même nom annuleraient l'animation.
+ */
+function CardPhoto({ name, children }: { name?: string; children: ReactNode }) {
+  const box = <div className="absolute inset-0">{children}</div>
+  if (!name) return box
+  return (
+    <ViewTransition name={name} share="dest-photo" default="none">
+      {box}
+    </ViewTransition>
+  )
+}
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)")
+    const update = () => setIsDesktop(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
+  return isDesktop
+}
+
 export function Destinations({ locale = "fr" }: { locale?: Locale }) {
   const t = getDictionary(locale).destinations
   const [active, setActive] = useState(0)
+  const isDesktop = useIsDesktop()
   const more = MORE.filter((city) => city.href[locale])
 
   return (
     <section id="destinations" className="scroll-mt-20 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="reveal mx-auto max-w-2xl text-center">
           <span className="text-sm font-semibold tracking-wide text-primary uppercase">
             {t.eyebrow}
           </span>
@@ -63,7 +95,7 @@ export function Destinations({ locale = "fr" }: { locale?: Locale }) {
         </div>
 
         {/* Desktop expanding accordion */}
-        <div className="mt-14 hidden gap-3 lg:flex lg:h-[26rem]">
+        <div className="reveal-stagger mt-14 hidden gap-3 lg:flex lg:h-[26rem]">
           {CITIES.map((city, i) => (
             <CityCard
               key={city.name.fr}
@@ -76,13 +108,15 @@ export function Destinations({ locale = "fr" }: { locale?: Locale }) {
                 active === i ? "flex-[5]" : "flex-[1]",
               )}
             >
-              <Image
-                src={city.img || "/placeholder.svg"}
-                alt={IMAGE_ALT[locale](city.name[locale])}
-                fill
-                sizes="(max-width: 1024px) 0px, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              <CardPhoto name={isDesktop === true ? photoName(city.href[locale]) : undefined}>
+                <Image
+                  src={city.img || "/placeholder.svg"}
+                  alt={IMAGE_ALT[locale](city.name[locale])}
+                  fill
+                  sizes="(max-width: 1024px) 0px, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </CardPhoto>
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               <span
                 className={cn(
@@ -99,20 +133,22 @@ export function Destinations({ locale = "fr" }: { locale?: Locale }) {
         </div>
 
         {/* Mobile grid */}
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:hidden">
+        <div className="reveal-stagger mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:hidden">
           {CITIES.map((city) => (
             <CityCard
               key={city.name.fr}
               href={city.href[locale]}
               className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border"
             >
-              <Image
-                src={city.img || "/placeholder.svg"}
-                alt={IMAGE_ALT[locale](city.name[locale])}
-                fill
-                sizes="50vw"
-                className="object-cover"
-              />
+              <CardPhoto name={isDesktop === false ? photoName(city.href[locale]) : undefined}>
+                <Image
+                  src={city.img || "/placeholder.svg"}
+                  alt={IMAGE_ALT[locale](city.name[locale])}
+                  fill
+                  sizes="50vw"
+                  className="object-cover"
+                />
+              </CardPhoto>
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-3 text-sm font-semibold text-foreground">
                 {city.name[locale]}

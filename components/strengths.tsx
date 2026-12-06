@@ -9,7 +9,7 @@ export function Strengths({ locale = "fr" }: { locale?: Locale }) {
   return (
     <section id="priorite" className="scroll-mt-20 border-y border-border bg-card/40 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="reveal mx-auto max-w-2xl text-center">
           <span className="text-sm font-semibold tracking-wide text-primary uppercase">
             {t.eyebrow}
           </span>
@@ -21,7 +21,7 @@ export function Strengths({ locale = "fr" }: { locale?: Locale }) {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="reveal-stagger mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.items.map((item, i) => {
             const Icon = ICONS[i]
             return (

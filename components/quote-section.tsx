@@ -27,7 +27,7 @@ export function QuoteSection({ locale = "fr" }: { locale?: Locale }) {
 		<section id="devis" className="relative scroll-mt-20 py-20 lg:py-28">
 			<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
 				{/* Left copy */}
-				<div>
+				<div className="reveal">
 					<span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">
 						<Sparkles className="size-4" />
 						{t.eyebrow}
@@ -57,25 +57,63 @@ export function QuoteSection({ locale = "fr" }: { locale?: Locale }) {
 				{/* Form card */}
 				<div className="relative">
 					<div className="absolute -inset-3 -z-10 rounded-3xl bg-primary/10 blur-2xl" />
-					<div className="rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8">
+					<div data-quote-card className="rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8">
 						<h3 className="font-display text-xl font-bold">
 							{t.formTitleStart}{" "}
 							<span className="text-primary">{t.formTitleHighlight}</span>
 						</h3>
 
 						{submitted ? (
-							<div className="mt-8 flex flex-col items-center gap-4 rounded-xl border border-primary/25 bg-primary/8 py-10 text-center">
-								<CheckCircle2 className="size-12 text-primary" />
-								<p className="font-display text-lg font-semibold">
+							<div className="relative mt-8 flex flex-col items-center gap-4 overflow-hidden rounded-xl border border-primary/25 bg-primary/8 px-6 pt-14 pb-10 text-center">
+								{/* Une voiture file sur la route en laissant une traînée cyan */}
+								<div className="absolute inset-x-0 top-7" aria-hidden="true">
+									<div className="film-motion h-px origin-left animate-[success-road_1s_cubic-bezier(0.6,0,0.2,1)_both] bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+									<span className="film-motion absolute -top-[3px] left-[105%] h-[7px] w-10 animate-[success-car_1s_cubic-bezier(0.6,0,0.2,1)_both] rounded-full bg-gradient-to-r from-transparent to-white opacity-0 shadow-[0_0_16px_4px_rgba(25,203,208,0.8)]" />
+								</div>
+
+								{/* Coche qui se dessine, avec une onde */}
+								<div className="relative flex size-16 items-center justify-center">
+									<span
+										className="film-motion absolute inset-0 animate-[success-ring_0.9s_1.15s_ease-out_both] rounded-full border-2 border-primary opacity-0"
+										aria-hidden="true"
+									/>
+									<svg
+										viewBox="0 0 52 52"
+										className="film-motion size-16 animate-[success-pop_0.5s_0.8s_cubic-bezier(0.16,1,0.3,1)_both] text-primary drop-shadow-[0_0_12px_rgba(25,203,208,0.6)]"
+										aria-hidden="true"
+									>
+										<circle
+											cx="26"
+											cy="26"
+											r="24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2.5"
+											strokeDasharray="151"
+											className="film-motion animate-[success-draw_0.6s_0.8s_ease-out_both] [--len:151]"
+										/>
+										<path
+											d="M15 27l7 7 15-15"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="3.5"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeDasharray="34"
+											className="film-motion animate-[success-draw_0.4s_1.2s_cubic-bezier(0.6,0,0.2,1)_both] [--len:34]"
+										/>
+									</svg>
+								</div>
+								<p className="film-motion animate-[success-up_0.5s_1.35s_both] font-display text-lg font-semibold">
 									{t.successTitle}
 								</p>
-								<p className="max-w-xs text-sm text-muted-foreground">
+								<p className="film-motion max-w-xs animate-[success-up_0.5s_1.45s_both] text-sm text-muted-foreground">
 									{t.successText}
 								</p>
 								<button
 									type="button"
 									onClick={reset}
-									className="mt-2 text-sm font-semibold text-primary hover:underline"
+									className="film-motion mt-2 animate-[success-up_0.5s_1.55s_both] text-sm font-semibold text-primary hover:underline"
 								>
 									{t.newRequest}
 								</button>

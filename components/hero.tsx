@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowRight, Clock, Phone, ShieldCheck, Star } from "lucide-react"
 import { getDictionary, type Locale } from "@/lib/i18n"
+import { RideLink } from "@/components/ride-link"
 
 const STAT_ICONS = [Clock, ShieldCheck, Star]
 
@@ -42,13 +43,13 @@ export function Hero({ locale = "fr" }: { locale?: Locale }) {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#devis"
+            <RideLink
+              label={getDictionary(locale).film.ctaTransition}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5"
             >
               {t.cta}
               <ArrowRight className="size-5" />
-            </a>
+            </RideLink>
             <a
               href="tel:+33767603284"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-base font-semibold text-foreground backdrop-blur transition-colors hover:bg-card"

@@ -1,5 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { getDictionary, type Locale } from "@/lib/i18n"
+import { RideLink } from "@/components/ride-link"
 
 export function Contact({ locale = "fr" }: { locale?: Locale }) {
   const t = getDictionary(locale).contact
@@ -7,7 +8,7 @@ export function Contact({ locale = "fr" }: { locale?: Locale }) {
   return (
     <section id="contact" className="scroll-mt-20 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-8 sm:p-12 lg:p-16">
+        <div className="reveal relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-8 sm:p-12 lg:p-16">
           <div className="absolute -right-16 -top-16 -z-0 size-64 rounded-full bg-primary/15 blur-3xl" />
           <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
@@ -31,16 +32,16 @@ export function Contact({ locale = "fr" }: { locale?: Locale }) {
                   <Phone className="size-5" />
                   {t.callNow}
                 </a>
-                <a
-                  href="#devis"
+                <RideLink
+                  label={getDictionary(locale).film.ctaTransition}
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-7 py-3.5 text-base font-semibold text-foreground transition-colors hover:bg-background"
                 >
                   {t.quote}
-                </a>
+                </RideLink>
               </div>
             </div>
 
-            <ul className="grid gap-4">
+            <ul className="reveal-stagger grid gap-4">
               {[
                 { icon: MapPin, label: t.zoneLabel, value: t.zoneValue },
                 { icon: Phone, label: t.phoneLabel, value: "+33 7 67 60 32 84", href: "tel:+33767603284" },

@@ -67,7 +67,7 @@ export function Reviews({ locale = "fr" }: { locale?: Locale }) {
   return (
     <section id="avis" className="scroll-mt-20 border-y border-border bg-card/40 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="reveal flex flex-col items-center gap-4 text-center">
           <span className="text-sm font-semibold tracking-wide text-primary uppercase">
             {t.eyebrow}
           </span>
@@ -86,7 +86,7 @@ export function Reviews({ locale = "fr" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal-stagger mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {REVIEWS[locale].map((review) => (
             <figure
               key={review.name}
@@ -111,7 +111,7 @@ export function Reviews({ locale = "fr" }: { locale?: Locale }) {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="reveal mt-10 flex justify-center">
           <a
             href={GOOGLE_REVIEWS_URL}
             target="_blank"

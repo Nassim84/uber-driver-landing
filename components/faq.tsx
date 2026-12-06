@@ -22,7 +22,7 @@ export function Faq({ locale = "fr" }: { locale?: Locale }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div className="reveal text-center">
           <span className="text-sm font-semibold tracking-wide text-primary uppercase">
             {t.eyebrow}
           </span>
@@ -31,7 +31,7 @@ export function Faq({ locale = "fr" }: { locale?: Locale }) {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-3">
+        <div className="reveal-stagger mt-12 grid gap-3">
           {t.items.map((item) => (
             <details
               key={item.question}

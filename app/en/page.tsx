@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { QuoteSection } from "@/components/quote-section";
 import { Strengths } from "@/components/strengths";
+import { NightFilm } from "@/components/night-film/night-film";
 import { Destinations } from "@/components/destinations";
 import { Reviews } from "@/components/reviews";
 import { Faq } from "@/components/faq";
@@ -31,6 +32,7 @@ export default function EnglishHomePage() {
 				<Hero locale="en" />
 				<QuoteSection locale="en" />
 				<Strengths locale="en" />
+				<NightFilm locale="en" />
 				<Destinations locale="en" />
 				<Reviews locale="en" />
 				<Faq locale="en" />

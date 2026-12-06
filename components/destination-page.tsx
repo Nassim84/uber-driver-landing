@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronRight, Clock, MapPin, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
@@ -8,6 +9,7 @@ import { QuoteSection } from "@/components/quote-section";
 import { Reviews } from "@/components/reviews";
 import { Contact } from "@/components/contact";
 import { SiteFooter } from "@/components/site-footer";
+import { RideLink } from "@/components/ride-link";
 import { destinationPath, getDestination, getDestinations } from "@/lib/destinations";
 import { getDictionary, HOME_PATH, type Locale } from "@/lib/i18n";
 
@@ -101,18 +103,25 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 			<main>
 				<section className="relative isolate overflow-hidden">
 					<div className="absolute inset-0 -z-10">
-						<Image
-							src={destination.image}
-							alt={destination.imageAlt}
-							fill
-							priority
-							sizes="100vw"
-							className="object-cover"
-						/>
-						<div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
-						<div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
+						{/* Même nom que la photo de la carte sur l'accueil : elle grandit jusqu'ici */}
+						<ViewTransition name={`dest-${destination.slug}`} share="dest-photo" default="none">
+							<div className="absolute inset-0">
+								<Image
+									src={destination.image}
+									alt={destination.imageAlt}
+									fill
+									priority
+									sizes="100vw"
+									className="object-cover"
+								/>
+								{/* Dégradés dans la même boîte : la photo s'assombrit pendant le mouvement, sans saut à la fin */}
+								<div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
+								<div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/70" />
+							</div>
+						</ViewTransition>
 					</div>
 
+					<ViewTransition enter="dest-enter" default="none">
 					<div className="mx-auto max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
 						<nav aria-label={t.breadcrumbLabel} className="text-sm text-muted-foreground">
 							<ol className="flex flex-wrap items-center gap-1.5">
@@ -137,13 +146,13 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 							</p>
 
 							<div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-								<a
-									href="#devis"
+								<RideLink
+									label={getDictionary(locale).film.ctaTransition}
 									className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5"
 								>
 									{t.cta}
 									<ArrowRight className="size-5" />
-								</a>
+								</RideLink>
 								<a
 									href="tel:+33767603284"
 									className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/60 px-7 py-3.5 text-base font-semibold text-foreground backdrop-blur transition-colors hover:bg-card"
@@ -154,11 +163,12 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 							</div>
 						</div>
 					</div>
+					</ViewTransition>
 				</section>
 
 				<section className="border-y border-border bg-card/40 py-20 lg:py-24">
 					<div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_380px] lg:gap-16 lg:px-8">
-						<div className="grid content-start gap-10">
+						<div className="reveal-stagger grid content-start gap-10">
 							{destination.sections.map((section) => (
 								<div key={section.title}>
 									<h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
@@ -171,7 +181,7 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 							))}
 						</div>
 
-						<aside className="h-fit rounded-2xl border border-border bg-background p-6 sm:p-8">
+						<aside className="reveal h-fit rounded-2xl border border-border bg-background p-6 sm:p-8">
 							<h2 className="font-display text-lg font-semibold">{t.placesTitle}</h2>
 							<ul className="mt-5 grid gap-3">
 								{destination.places.map((place) => (
@@ -203,7 +213,7 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 							<h2 className="text-center font-display text-2xl font-bold tracking-tight sm:text-3xl">
 								{t.othersTitle}
 							</h2>
-							<ul className="mt-10 flex flex-wrap justify-center gap-3">
+							<ul className="reveal-stagger mt-10 flex flex-wrap justify-center gap-3">
 								{others.map((d) => (
 									<li key={d.slug}>
 										<Link
