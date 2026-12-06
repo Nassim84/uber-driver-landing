@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import Link from "next/link";
 import {
 	CheckCircle2,
 	MapPin,
@@ -196,12 +197,12 @@ export function QuoteSection({ locale = "fr" }: { locale?: Locale }) {
 								</button>
 								<p className="text-center text-xs leading-relaxed text-muted-foreground">
 									{t.privacyNote}{" "}
-									<a
+									<Link
 										href="/politique-de-confidentialite"
 										className="underline transition-colors hover:text-primary"
 									>
 										{t.privacyLink}
-									</a>
+									</Link>
 								</p>
 							</form>
 						)}

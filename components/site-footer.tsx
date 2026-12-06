@@ -42,10 +42,11 @@ export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
           <ul className="mt-5 grid gap-y-3 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary">
+                {/* Link (et non <a>) : navigation sans rechargement de la page */}
+                <Link href={item.href} className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary">
                   <ChevronRight className="size-3.5 text-primary" />
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
