@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowLeft, Lock } from 'lucide-react'
+import { LEGAL } from '@/lib/legal'
 
 export const metadata = {
   title: 'Politique de confidentialité',
@@ -8,7 +9,7 @@ export const metadata = {
 }
 
 const sections = [
-  ['Responsable du traitement', <><strong>N-drive</strong>, chauffeur privé VTC, Avignon (84000), France.<br />Contact : <a href="mailto:ned.driver84@gmail.com">ned.driver84@gmail.com</a> · <a href="tel:+33767603284">+33 7 67 60 32 84</a></>],
+  ['Responsable du traitement', <><strong>{LEGAL.name ? `${LEGAL.name}, entrepreneur individuel (EI)` : 'N-drive'}</strong>, exploitant le site N-drive, chauffeur privé VTC, {LEGAL.address ?? 'Avignon (84000), France'}.{LEGAL.siret && <> SIRET {LEGAL.siret}.</>}<br />Contact : <a href="mailto:ned.driver84@gmail.com">ned.driver84@gmail.com</a> · <a href="tel:+33767603284">+33 7 67 60 32 84</a></>],
   ['Données collectées', <>Lorsque vous demandez un devis, nous recevons : votre nom, votre adresse e-mail, votre numéro de téléphone, les lieux de départ et d’arrivée, la date et l’heure du trajet, ainsi que votre message éventuel. Aucune autre donnée n’est demandée.</>],
   ['Finalité et base légale', <>Ces données servent uniquement à répondre à votre demande de devis, à vous recontacter et à organiser votre trajet. Le traitement repose sur l’exécution de mesures précontractuelles prises à votre demande (article 6.1.b du RGPD). Elles ne sont ni vendues, ni louées, ni utilisées à des fins de prospection commerciale.</>],
   ['Destinataires', <>Les données sont destinées exclusivement à N-drive. Pour fonctionner, le site fait appel à des prestataires techniques qui n’y accèdent que pour assurer leur service : <strong>Netlify</strong> (hébergement du site), <strong>Render</strong> (hébergement du serveur qui traite le formulaire) et <strong>Brevo</strong> (acheminement de l’e-mail de demande de devis).</>],
@@ -32,7 +33,7 @@ export default function PolitiqueConfidentialitePage() {
         <div className="divide-y divide-border">
           {sections.map(([title, content]) => <section key={title as string} className="grid gap-4 py-9 md:grid-cols-[220px_1fr] md:gap-10"><h2 className="font-display text-lg font-medium">{title as string}</h2><div className="leading-7 text-muted-foreground [&_a]:text-primary [&_a]:underline [&_strong]:text-foreground">{content}</div></section>)}
         </div>
-        <p className="border-t border-border pt-6 text-sm text-muted-foreground">Dernière mise à jour : 22 octobre 2026</p>
+        <p className="border-t border-border pt-6 text-sm text-muted-foreground">Dernière mise à jour : 8 décembre 2026</p>
       </div>
     </main>
   )
