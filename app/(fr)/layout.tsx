@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 		template: "%s | N-drive",
 	},
 	description:
-		"Chauffeur privé VTC à Avignon 24h/24 : transferts aéroport Marseille, gares TGV, Aix, Nîmes, Montpellier. Devis gratuit en quelques minutes.",
+		"Zakaria, chauffeur VTC à Avignon, vous conduit 24h/24 à l’aéroport de Marseille, aux gares TGV, à Aix, Nîmes ou Montpellier. Devis gratuit, prix fixé à l’avance.",
 	applicationName: "N-drive",
 	keywords: [
 		"VTC Avignon",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 		siteName: "N-drive",
 		title: "N-drive | Chauffeur privé VTC en Provence",
 		description:
-			"Chauffeur privé disponible 24h/24 et 7j/7 pour vos trajets en Provence.",
+			"Votre chauffeur VTC à Avignon, jour et nuit, pour l’aéroport, la gare ou partout en Provence.",
 		images: [
 			{
 				url: "/images/og-image.jpg",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "N-drive | Chauffeur privé VTC en Provence",
-		description: "Chauffeur privé disponible 24h/24 et 7j/7 en Provence.",
+		description: "Votre chauffeur VTC à Avignon, jour et nuit, partout en Provence.",
 		images: ["/images/og-image.jpg"],
 	},
 	icons: {

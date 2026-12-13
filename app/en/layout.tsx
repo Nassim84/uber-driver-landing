@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 		template: "%s | N-drive",
 	},
 	description:
-		"Private driver in Avignon, available 24/7: Marseille airport transfers, TGV stations, Aix-en-Provence, Nîmes, Montpellier. Free quote, quick call-back.",
+		"Zakaria, private driver in Avignon, takes you 24/7 to Marseille airport, TGV stations, Aix-en-Provence, Nîmes or Montpellier. Free quote, price agreed upfront.",
 	applicationName: "N-drive",
 	authors: [{ name: "N-drive" }],
 	creator: "N-drive",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 		alternateLocale: ["fr_FR"],
 		siteName: "N-drive",
 		title: "N-drive | Private Driver in Provence",
-		description: "Private driver available 24/7 for your trips across Provence.",
+		description: "Your private driver in Avignon, day and night, for the airport, the station or anywhere in Provence.",
 		images: [
 			{
 				url: "/images/og-image.jpg",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "N-drive | Private Driver in Provence",
-		description: "Private driver available 24/7 across Provence.",
+		description: "Your private driver in Avignon, day and night, anywhere in Provence.",
 		images: ["/images/og-image.jpg"],
 	},
 	icons: {

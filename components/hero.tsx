@@ -1,9 +1,9 @@
 import Image from "next/image"
-import { ArrowRight, Clock, Phone, ShieldCheck, Star } from "lucide-react"
+import { ArrowRight, FileCheck, Phone, Plane, Star } from "lucide-react"
 import { getDictionary, type Locale } from "@/lib/i18n"
 import { RideLink } from "@/components/ride-link"
 
-const STAT_ICONS = [Clock, ShieldCheck, Star]
+const STAT_ICONS = [Plane, FileCheck, Star]
 
 export function Hero({ locale = "fr" }: { locale?: Locale }) {
   const t = getDictionary(locale).hero
