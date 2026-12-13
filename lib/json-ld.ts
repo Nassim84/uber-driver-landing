@@ -108,7 +108,7 @@ export function homeJsonLd(locale: Locale) {
 						itemOffered: { "@type": "Service", name },
 					})),
 				},
-				sameAs: ["https://share.google/GVobeOqawkdLyivQR"],
+				sameAs: ["https://maps.google.com/?cid=801971343267929717"],
 			},
 		],
 	};
