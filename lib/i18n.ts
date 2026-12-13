@@ -30,7 +30,7 @@ const fr = {
 		badge: "Disponible 24h/24 · 7j/7",
 		titleStart: "Chauffeur privé VTC",
 		titleHighlight: "à Avignon",
-		text: "Moi, c’est Zakaria. Je vous emmène à l’aéroport, à la gare TGV ou n’importe où en Provence, de jour comme de nuit. Vous réservez, je suis là à l’heure.",
+		text: "Moi, c’est Zakaria. Je vous emmène à l’aéroport, à la gare TGV ou n’importe où en Provence, de jour comme de nuit. Vous réservez, je suis là à l’heure !",
 		cta: "Demander un devis",
 		imageAlt: "Berline noire N-drive garée en ville, de nuit",
 		stats: [
@@ -42,7 +42,7 @@ const fr = {
 	quote: {
 		eyebrow: "Devis gratuit",
 		title: "Un VTC à Avignon qui arrive à l’heure",
-		text: "Dites-moi d’où vous partez, où vous allez et à quelle heure. Je vous rappelle avec un prix, et le jour venu je vous attends en bas de chez vous. La voiture est propre et confortable, vous n’avez plus qu’à monter.",
+		text: "Dites-moi d’où vous partez, où vous allez et à quelle heure. Je vous rappelle avec un prix, et le jour venu je vous attends au point de départ, à l’heure. La voiture est propre et confortable, vous n’avez plus qu’à monter.",
 		features: [
 			"Aéroports et gares",
 			"Trajets pro ou perso",
@@ -52,7 +52,8 @@ const fr = {
 		formTitleStart: "Demander un devis pour votre",
 		formTitleHighlight: "trajet",
 		successTitle: "C’est envoyé !",
-		successText: "Merci ! Je regarde votre demande et je vous recontacte vite pour confirmer.",
+		successText:
+			"Merci ! Je regarde votre demande et je vous recontacte vite pour confirmer.",
 		newRequest: "Envoyer une autre demande",
 		fields: {
 			name: { label: "Nom", placeholder: "Votre nom" },
@@ -161,7 +162,8 @@ const fr = {
 			},
 			{
 				question: "Puis-je annuler ma réservation ?",
-				answer: "Oui, gratuitement, si vous me prévenez au plus tard la veille.",
+				answer:
+					"Oui, gratuitement, si vous me prévenez au plus tard la veille.",
 			},
 			{
 				question: "Voyagez-vous avec des enfants ou des animaux ?",
@@ -213,7 +215,16 @@ const fr = {
 			intro: ["La nuit", "tombe."],
 			hook: ["Votre", "chauffeur", "privé."],
 			destLabel: "DESTINATIONS",
-			cities: ["Avignon", "Gare TGV", "Aéroport Marseille", "Aix-en-Provence", "Nîmes", "Arles", "Montpellier", "Toute la Provence"],
+			cities: [
+				"Avignon",
+				"Gare TGV",
+				"Aéroport Marseille",
+				"Aix-en-Provence",
+				"Nîmes",
+				"Arles",
+				"Montpellier",
+				"Toute la Provence",
+			],
 			always: ["24h/24", "7j/7"],
 			ratingValue: "5,0",
 			ratingLabel: "AVIS GOOGLE",
@@ -227,7 +238,8 @@ const fr = {
 		breadcrumbLabel: "Fil d’Ariane",
 		cta: "Demander un devis gratuit",
 		placesTitle: "Où je vous prends et vous dépose",
-		quoteNote: "Le devis est gratuit, et vous connaissez le prix avant de monter.",
+		quoteNote:
+			"Le devis est gratuit, et vous connaissez le prix avant de monter.",
 		othersTitle: "Les autres trajets",
 		serviceType: "Chauffeur privé VTC",
 		ogLocale: "fr_FR",
@@ -270,7 +282,7 @@ const en: Dictionary = {
 		badge: "Available 24/7",
 		titleStart: "Private driver",
 		titleHighlight: "in Avignon",
-		text: "I’m Zakaria. I’ll drive you to the airport, the TGV station or anywhere in Provence, day or night. You book, I’m there on time.",
+		text: "I’m Zakaria. I’ll drive you to the airport, the TGV station or anywhere in Provence, day or night. You book, I’m there on time !",
 		cta: "Get a free quote",
 		imageAlt: "Black N-drive sedan parked in town at night",
 		stats: [
@@ -282,7 +294,7 @@ const en: Dictionary = {
 	quote: {
 		eyebrow: "Free quote",
 		title: "A private driver in Avignon who shows up on time",
-		text: "Tell me where you’re starting from, where you’re going and when. I’ll get back to you with a price, and on the day I’ll be waiting outside. The car is clean and comfortable, all you have to do is get in.",
+		text: "Tell me where you’re starting from, where you’re going and when. I’ll get back to you with a price, and on the day I’ll be waiting at your pick-up point, on time. The car is clean and comfortable, all you have to do is get in.",
 		features: [
 			"Airports and stations",
 			"Business or leisure",
@@ -292,7 +304,8 @@ const en: Dictionary = {
 		formTitleStart: "Request a quote for your",
 		formTitleHighlight: "ride",
 		successTitle: "Sent!",
-		successText: "Thanks! I’ll look at your request and get back to you shortly to confirm.",
+		successText:
+			"Thanks! I’ll look at your request and get back to you shortly to confirm.",
 		newRequest: "Send another request",
 		fields: {
 			name: { label: "Name", placeholder: "Your name" },
@@ -401,7 +414,8 @@ const en: Dictionary = {
 			},
 			{
 				question: "Can I cancel my booking?",
-				answer: "Yes, free of charge, as long as you let me know by the day before.",
+				answer:
+					"Yes, free of charge, as long as you let me know by the day before.",
 			},
 			{
 				question: "Are children and pets welcome?",
@@ -453,7 +467,16 @@ const en: Dictionary = {
 			intro: ["Night", "falls."],
 			hook: ["Your", "private", "driver."],
 			destLabel: "DESTINATIONS",
-			cities: ["Avignon", "TGV station", "Marseille Airport", "Aix-en-Provence", "Nîmes", "Arles", "Montpellier", "All of Provence"],
+			cities: [
+				"Avignon",
+				"TGV station",
+				"Marseille Airport",
+				"Aix-en-Provence",
+				"Nîmes",
+				"Arles",
+				"Montpellier",
+				"All of Provence",
+			],
 			always: ["24/7", "365"],
 			ratingValue: "5.0",
 			ratingLabel: "GOOGLE REVIEWS",

@@ -3,7 +3,7 @@ import { getDictionary, type Locale } from "@/lib/i18n"
 
 const GOOGLE_REVIEWS_URL = "https://share.google/GVobeOqawkdLyivQR"
 const GOOGLE_RATING: Record<Locale, string> = { fr: "5,0", en: "5.0" }
-const GOOGLE_REVIEW_COUNT = 33
+const GOOGLE_REVIEW_COUNT = 36
 
 type Review = { name: string; date: string; text: string; translated?: boolean }
 
