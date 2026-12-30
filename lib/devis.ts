@@ -10,13 +10,18 @@ export type DevisData = {
 
 export type DevisError = "invalidEmail" | "invalidPhone" | "sameAddress" | "pastDate";
 
+/** Garde les chiffres et le + : « 06.12.34.56.78 » ou « +33 (0)6 12… » sont des numéros valables */
+export function cleanPhone(phone: string): string {
+	return phone.replace(/\(0\)/g, "").replace(/[^\d+]/g, "");
+}
+
 export function validateDevis(data: DevisData): DevisError | null {
 	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 	if (!emailRegex.test(data.Email)) {
 		return "invalidEmail";
 	}
 
-	const cleanedPhone = data.Telephone.replace(/[\s-]/g, "");
+	const cleanedPhone = cleanPhone(data.Telephone);
 	const phoneRegex = /^(\+?\d{1,3})?\d{9,10}$/;
 	if (!phoneRegex.test(cleanedPhone)) {
 		return "invalidPhone";

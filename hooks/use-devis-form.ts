@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { validateDevis, submitDevis, type DevisData } from "@/lib/devis";
+import { cleanPhone, validateDevis, submitDevis, type DevisData } from "@/lib/devis";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 export function useDevisForm(locale: Locale = "fr") {
@@ -14,9 +14,9 @@ export function useDevisForm(locale: Locale = "fr") {
 		const data: DevisData = {
 			Nom: (form.elements.namedItem("nom") as HTMLInputElement).value,
 			Email: (form.elements.namedItem("email") as HTMLInputElement).value,
-			Telephone: (
-				form.elements.namedItem("tel") as HTMLInputElement
-			).value.replace(/[\s-]/g, ""),
+			Telephone: cleanPhone(
+				(form.elements.namedItem("tel") as HTMLInputElement).value,
+			),
 			Depart: (form.elements.namedItem("depart") as HTMLInputElement).value,
 			Arrivee: (form.elements.namedItem("arrivee") as HTMLInputElement).value,
 			DateHeure: new Date(
