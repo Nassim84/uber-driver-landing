@@ -10,11 +10,27 @@ const CONTACT = [
   { label: "ndrive.fr", href: "https://ndrive.fr" },
 ]
 
+// 39 liens sur chaque page n'aideraient personne : le reste passe par /zones-desservies
+const FOOTER_FR = [
+  "vtc-avignon",
+  "vtc-gare-tgv-avignon",
+  "transfert-aeroport-avignon",
+  "transfert-aeroport-marseille",
+  "vtc-orange",
+  "vtc-carpentras",
+  "vtc-cavaillon",
+  "vtc-arles",
+  "vtc-nimes",
+  "vtc-aix-en-provence",
+  "vtc-marseille",
+  "vtc-montpellier",
+]
+
 export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
   const dict = getDictionary(locale)
   const t = dict.footer
   const home = HOME_PATH[locale]
-  const destinations = getDestinations(locale)
+  const destinations = getDestinations(locale).filter((d) => locale !== "fr" || FOOTER_FR.includes(d.slug))
   // Les pages légales n'existent qu'en français
   const nav = [
     ...dict.nav.items.map((item) => ({ label: item.label, href: anchorHref(locale, item.anchor) })),
@@ -65,6 +81,17 @@ export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
                   </Link>
                 </li>
               ))}
+              {locale === "fr" && (
+                <li>
+                  <Link
+                    href="/zones-desservies"
+                    className="inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-primary"
+                  >
+                    <ChevronRight className="size-3.5 text-primary" />
+                    {dict.destinationPage.allZones}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         )}

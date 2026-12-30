@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 		template: "%s | N-drive",
 	},
 	description:
-		"Zakaria, chauffeur VTC à Avignon, vous conduit 24h/24 à l’aéroport de Marseille, aux gares TGV, à Aix, Nîmes ou Montpellier. Devis gratuit, prix fixé à l’avance.",
+		"Chauffeur VTC à Avignon, jour et nuit : gare TGV, aéroport de Marseille, Orange, Carpentras, Cavaillon et toute la Provence. Devis gratuit, prix fixé d’avance.",
 	applicationName: "N-drive",
 	keywords: [
 		"VTC Avignon",

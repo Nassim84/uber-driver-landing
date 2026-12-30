@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState, ViewTransition, type ComponentProps, type ReactNode } from "react"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getDictionary, type Locale } from "@/lib/i18n"
 
@@ -30,6 +31,13 @@ const CITIES: City[] = [
 const MORE: City[] = [
   { name: { fr: "Gare TGV d’Avignon", en: "Avignon TGV station" }, href: { fr: "/vtc-gare-tgv-avignon", en: "/en/avignon-tgv-station-transfer" } },
   { name: { fr: "Arles", en: "Arles" }, href: { fr: "/vtc-arles", en: "/en/private-driver-arles" } },
+  // Pages en français seulement : masquées automatiquement sur la version anglaise
+  { name: { fr: "Orange", en: "Orange" }, href: { fr: "/vtc-orange" } },
+  { name: { fr: "Carpentras", en: "Carpentras" }, href: { fr: "/vtc-carpentras" } },
+  { name: { fr: "Cavaillon", en: "Cavaillon" }, href: { fr: "/vtc-cavaillon" } },
+  { name: { fr: "L’Isle-sur-la-Sorgue", en: "L’Isle-sur-la-Sorgue" }, href: { fr: "/vtc-l-isle-sur-la-sorgue" } },
+  { name: { fr: "Luberon", en: "Luberon" }, href: { fr: "/vtc-apt-luberon" } },
+  { name: { fr: "Saint-Rémy-de-Provence", en: "Saint-Rémy-de-Provence" }, href: { fr: "/vtc-saint-remy-de-provence" } },
 ]
 
 const IMAGE_ALT: Record<Locale, (city: string) => string> = {
@@ -171,6 +179,18 @@ export function Destinations({ locale = "fr" }: { locale?: Locale }) {
                 </Link>
               </span>
             ))}
+          </p>
+        )}
+
+        {locale === "fr" && (
+          <p className="mt-5 text-center">
+            <Link
+              href="/zones-desservies"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {getDictionary(locale).destinationPage.allZones}
+              <ArrowRight className="size-4" />
+            </Link>
           </p>
         )}
       </div>
