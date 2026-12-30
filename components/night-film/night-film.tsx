@@ -52,15 +52,25 @@ export function NightFilm({ locale = "fr" }: { locale?: Locale }) {
       draw(timeRef.current)
     }
 
-    document.fonts.ready.then(() => {
-      if (cancelled) return
-      assetsRef.current = createAssets(getComputedStyle(canvas).fontFamily)
-      resize()
-    })
+    // Le décor n'est dessiné qu'à l'approche de la section : rien à calculer au chargement
     const observer = new ResizeObserver(resize)
-    observer.observe(canvas)
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        document.fonts.ready.then(() => {
+          if (cancelled) return
+          assetsRef.current ??= createAssets(getComputedStyle(canvas).fontFamily)
+          resize()
+          observer.observe(canvas)
+        })
+      },
+      { rootMargin: "800px 0px" },
+    )
+    near.observe(canvas)
     return () => {
       cancelled = true
+      near.disconnect()
       observer.disconnect()
     }
   }, [draw])

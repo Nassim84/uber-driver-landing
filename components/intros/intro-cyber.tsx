@@ -19,7 +19,6 @@ export function IntroCyber({ locale = "fr" }: IntroProps) {
               top: `${s.top}%`,
               width: `${s.width}vw`,
               background: `linear-gradient(90deg, transparent, ${s.color})`,
-              boxShadow: `0 0 14px ${s.color}`,
               animationDuration: `${s.duration}ms`,
               animationDelay: `${120 + s.delay}ms`,
             }}

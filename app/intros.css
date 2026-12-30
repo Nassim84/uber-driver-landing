@@ -15,6 +15,8 @@
 }
 
 /* ---------- Cyber glitch ----------
+   Règle : n'animer que transform et opacity. Un blur, une ombre ou un letter-spacing animé
+   bloque le téléphone pendant l'ouverture et fait chuter la note de vitesse Google.
    0 → 1 s : balayage, phares, logo en glitch · 1 s : flash · 1,1 → 1,8 s : les portes s'ouvrent */
 
 .ic-panel {
@@ -45,8 +47,9 @@
   position: absolute;
   inset: 0;
   animation: ic-fx-out 0.32s 1s ease-in forwards;
+  will-change: transform, opacity;
 }
-@keyframes ic-fx-out { to { opacity: 0; transform: scale(1.12); filter: blur(8px); } }
+@keyframes ic-fx-out { to { opacity: 0; transform: scale(1.12); } }
 .ic-scanlines {
   position: absolute;
   inset: 0;
@@ -56,21 +59,19 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 700px;
-  height: 700px;
+  width: 1000px;
+  height: 1000px;
   translate: -50% -50%;
-  border-radius: 9999px;
-  background: rgba(25, 203, 208, 0.22);
-  filter: blur(120px);
+  background: radial-gradient(circle, rgba(25, 203, 208, 0.24) 0%, rgba(25, 203, 208, 0.13) 32%, transparent 66%);
 }
 .ic-streak {
   position: absolute;
   left: 0;
-  height: 2px;
+  height: 3px;
   border-radius: 9999px;
   animation-name: ride-streak;
   animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  animation-iteration-count: 3;
   animation-fill-mode: backwards;
 }
 .ic-line {
@@ -96,7 +97,6 @@
 .ic-mark {
   width: 76px;
   height: 76px;
-  filter: drop-shadow(0 0 14px rgba(25, 203, 208, 0.7));
   margin-bottom: 0.25rem;
 }
 .ic-mark path {
@@ -121,7 +121,7 @@
   text-shadow: 0 0 30px rgba(25, 203, 208, 0.35);
   animation: ic-word-in 0.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-@keyframes ic-word-in { from { opacity: 0; letter-spacing: 0.25em; filter: blur(10px); } }
+@keyframes ic-word-in { from { opacity: 0; transform: scale(1.35, 0.9); } }
 /* Glitch : deux copies décalées (cyan / rouge) découpées en tranches qui sautent */
 .ic-word::before,
 .ic-word::after {
@@ -129,7 +129,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  mix-blend-mode: screen;
+  z-index: -1;
 }
 .ic-word::before { color: #19cbd0; animation: ic-glitch-a 0.65s 0.32s steps(1) forwards; }
 .ic-word::after { color: #ff3c46; animation: ic-glitch-b 0.65s 0.32s steps(1) forwards; }
@@ -159,7 +159,7 @@
   color: rgba(244, 247, 248, 0.6);
   animation: ic-tagline 0.5s 0.55s ease-out backwards;
 }
-@keyframes ic-tagline { from { opacity: 0; letter-spacing: 0.9em; } }
+@keyframes ic-tagline { from { opacity: 0; transform: scaleX(1.5); } }
 
 .ic-flash {
   position: absolute;
