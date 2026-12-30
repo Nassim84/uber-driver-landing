@@ -1,15 +1,35 @@
 import { HOME_PATH, type Locale } from "@/lib/i18n";
+import { ZONES } from "@/lib/zones";
 
-const SITE_URL = "https://ndrive.fr";
+export const SITE_URL = "https://ndrive.fr";
 
-const SERVED_CITIES = [
-	"Avignon",
-	"Aix-en-Provence",
-	"Marseille",
-	"Nîmes",
-	"Arles",
-	"Montpellier",
+/** Départements + ville principale de chaque page */
+const AREA_SERVED = [
+	...ZONES.map((z) => ({ "@type": "AdministrativeArea", name: z.name })),
+	...[...new Set(ZONES.flatMap((z) => Object.values(z.pages).map((cities) => cities[0])))].map((name) => ({
+		"@type": "City",
+		name,
+	})),
 ];
+
+/** Coordonnées de l'entreprise (nom, téléphone, zone) : identiques sur toutes les pages */
+export const BUSINESS = {
+	"@type": "LocalBusiness",
+	"@id": `${SITE_URL}/#business`,
+	name: "N-drive",
+	telephone: "+33767603284",
+	url: `${SITE_URL}/`,
+	image: `${SITE_URL}/images/og-image.jpg`,
+	priceRange: "€€",
+	// Zone d'intervention sans adresse précise, comme sur la fiche Google
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Avignon",
+		postalCode: "84000",
+		addressRegion: "Provence-Alpes-Côte d'Azur",
+		addressCountry: "FR",
+	},
+};
 
 const TEXT: Record<
 	Locale,
@@ -60,32 +80,19 @@ export function homeJsonLd(locale: Locale) {
 				publisher: { "@id": `${SITE_URL}/#business` },
 			},
 			{
-				"@type": "LocalBusiness",
-				"@id": `${SITE_URL}/#business`,
-				name: "N-drive",
+				...BUSINESS,
 				description: t.description,
 				url: pageUrl,
-				telephone: "+33767603284",
 				email: "ned.driver84@gmail.com",
 				logo: `${SITE_URL}/apple-icon.png`,
-				image: `${SITE_URL}/images/og-image.jpg`,
-				priceRange: "€€",
 				paymentAccepted: t.payment,
 				currenciesAccepted: "EUR",
-				// Zone d'intervention sans adresse précise, comme sur la fiche Google
-				address: {
-					"@type": "PostalAddress",
-					addressLocality: "Avignon",
-					postalCode: "84000",
-					addressRegion: "Provence-Alpes-Côte d'Azur",
-					addressCountry: "FR",
-				},
 				geo: {
 					"@type": "GeoCoordinates",
 					latitude: 43.9493,
 					longitude: 4.8055,
 				},
-				areaServed: SERVED_CITIES.map((name) => ({ "@type": "City", name })),
+				areaServed: AREA_SERVED,
 				openingHoursSpecification: {
 					"@type": "OpeningHoursSpecification",
 					dayOfWeek: [

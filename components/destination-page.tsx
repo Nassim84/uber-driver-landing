@@ -8,12 +8,16 @@ import { SiteHeader } from "@/components/site-header";
 import { QuoteSection } from "@/components/quote-section";
 import { Reviews } from "@/components/reviews";
 import { Contact } from "@/components/contact";
+import { Faq } from "@/components/faq";
 import { SiteFooter } from "@/components/site-footer";
 import { RideLink } from "@/components/ride-link";
 import { destinationPath, getDestination, getDestinations } from "@/lib/destinations";
 import { getDictionary, HOME_PATH, type Locale } from "@/lib/i18n";
+import { BUSINESS, SITE_URL } from "@/lib/json-ld";
+import { nbsp } from "@/lib/utils";
+import { communesOf, zoneOf } from "@/lib/zones";
 
-const SITE_URL = "https://ndrive.fr";
+const ZONES_PATH = "/zones-desservies";
 const OTHER: Record<Locale, Locale> = { fr: "en", en: "fr" };
 
 /** Chemins de la page dans chaque langue où elle existe, pour les balises hreflang */
@@ -63,14 +67,31 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 		? destinationPath(OTHER[locale], destination.alternate)
 		: undefined;
 
+	const zone = zoneOf(destination.department);
+	const communes = locale === "fr" ? communesOf(destination.slug) : [];
+	// Communes que la page ne cite pas déjà dans son titre ou sa liste de lieux
+	const listed = [destination.name, ...destination.places].join(" ");
+	const otherCommunes = communes.filter((c) => !listed.includes(c));
+
+	// La page « zones desservies » n'existe qu'en français
+	const crumbs = [
+		{ name: t.home, path: home },
+		...(locale === "fr" ? [{ name: t.zones, path: ZONES_PATH }] : []),
+	];
+
 	const jsonLd = {
 		"@context": "https://schema.org",
 		"@graph": [
 			{
 				"@type": "BreadcrumbList",
 				itemListElement: [
-					{ "@type": "ListItem", position: 1, name: t.home, item: `${SITE_URL}${home}` },
-					{ "@type": "ListItem", position: 2, name: destination.h1, item: url },
+					...crumbs.map((c, i) => ({
+						"@type": "ListItem",
+						position: i + 1,
+						name: c.name,
+						item: `${SITE_URL}${c.path}`,
+					})),
+					{ "@type": "ListItem", position: crumbs.length + 1, name: destination.name, item: url },
 				],
 			},
 			{
@@ -80,18 +101,19 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 				description: destination.description,
 				url,
 				inLanguage: locale,
-				areaServed: { "@type": "City", name: destination.name },
-				provider: {
-					"@type": "LocalBusiness",
-					"@id": `${SITE_URL}/#business`,
-					name: "N-drive",
-					telephone: "+33767603284",
-					url: `${SITE_URL}/`,
-				},
+				areaServed: (communes.length > 0 ? communes : [destination.name]).map((name) => ({
+					"@type": "City",
+					name,
+					...(zone && { containedInPlace: { "@type": "AdministrativeArea", name: zone.name } }),
+				})),
+				provider: BUSINESS,
 			},
 		],
 	};
-	const others = getDestinations(locale).filter((d) => d.slug !== destination.slug);
+	const all = getDestinations(locale).filter((d) => d.slug !== destination.slug);
+	const others = destination.nearby
+		? destination.nearby.flatMap((slug) => all.find((d) => d.slug === slug) ?? [])
+		: all;
 
 	return (
 		<div className="min-h-screen bg-background text-foreground">
@@ -125,14 +147,14 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 					<div className="mx-auto max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-40 lg:pb-28">
 						<nav aria-label={t.breadcrumbLabel} className="text-sm text-muted-foreground">
 							<ol className="flex flex-wrap items-center gap-1.5">
-								<li>
-									<Link href={home} className="transition-colors hover:text-primary">
-										{t.home}
-									</Link>
-								</li>
-								<li aria-hidden="true">
-									<ChevronRight className="size-3.5" />
-								</li>
+								{crumbs.map((c) => (
+									<li key={c.path} className="flex items-center gap-1.5">
+										<Link href={c.path} className="transition-colors hover:text-primary">
+											{c.name}
+										</Link>
+										<ChevronRight className="size-3.5" aria-hidden="true" />
+									</li>
+								))}
 								<li className="text-foreground">{destination.name}</li>
 							</ol>
 						</nav>
@@ -142,7 +164,7 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 								{destination.h1}
 							</h1>
 							<p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-								{destination.intro}
+								{nbsp(destination.intro)}
 							</p>
 
 							<div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -172,10 +194,10 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 							{destination.sections.map((section) => (
 								<div key={section.title}>
 									<h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-										{section.title}
+										{nbsp(section.title)}
 									</h2>
 									<p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">
-										{section.text}
+										{nbsp(section.text)}
 									</p>
 								</div>
 							))}
@@ -191,6 +213,11 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 									</li>
 								))}
 							</ul>
+							{otherCommunes.length > 0 && (
+								<p className="mt-6 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+									{t.alsoServes} {otherCommunes.join(", ")}.
+								</p>
+							)}
 							{destination.travel && (
 								<p className="mt-6 flex items-start gap-3 border-t border-border pt-5 text-sm text-muted-foreground">
 									<Clock className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -207,11 +234,18 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 				<QuoteSection locale={locale} />
 				<Reviews locale={locale} />
 
+				{destination.faq && (
+					<Faq
+						locale={locale}
+						content={{ eyebrow: t.faqEyebrow, title: t.faqTitle, items: destination.faq }}
+					/>
+				)}
+
 				{others.length > 0 && (
 					<section className="py-20 lg:py-24">
 						<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 							<h2 className="text-center font-display text-2xl font-bold tracking-tight sm:text-3xl">
-								{t.othersTitle}
+								{destination.nearby ? t.nearbyTitle : t.othersTitle}
 							</h2>
 							<ul className="reveal-stagger mt-10 flex flex-wrap justify-center gap-3">
 								{others.map((d) => (
@@ -221,11 +255,22 @@ export function DestinationPage({ locale, slug }: { locale: Locale; slug: string
 											className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
 										>
 											<MapPin className="size-4 text-primary" />
-											{d.name}
+											{locale === "fr" && d.slug.startsWith("vtc-") ? `VTC ${d.name}` : d.name}
 										</Link>
 									</li>
 								))}
 							</ul>
+							{locale === "fr" && (
+								<p className="mt-8 text-center">
+									<Link
+										href={ZONES_PATH}
+										className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+									>
+										{t.allZones}
+										<ArrowRight className="size-4" />
+									</Link>
+								</p>
+							)}
 						</div>
 					</section>
 				)}

@@ -153,7 +153,7 @@ const fr = {
 			{
 				question: "Quelles villes desservez-vous ?",
 				answer:
-					"Je suis basé à Avignon et je roule dans toute la région : Aix-en-Provence, Nîmes, Arles, Marseille, Montpellier, sans oublier les aéroports et les gares TGV.",
+					"Je suis basé à Avignon et je roule dans tout le Vaucluse (Orange, Carpentras, Cavaillon, Apt…), les Bouches-du-Rhône, le Gard, le Var et jusqu’à Montpellier. La liste complète est sur la page des zones desservies.",
 			},
 			{
 				question: "Que se passe-t-il si mon vol ou mon train a du retard ?",
@@ -241,6 +241,12 @@ const fr = {
 		quoteNote:
 			"Le devis est gratuit, et vous connaissez le prix avant de monter.",
 		othersTitle: "Les autres trajets",
+		nearbyTitle: "Trajets proches",
+		alsoServes: "Je viens aussi vous chercher à",
+		faqEyebrow: "Bon à savoir",
+		faqTitle: "Avant de réserver",
+		zones: "Zones desservies",
+		allZones: "Toutes les villes desservies",
 		serviceType: "Chauffeur privé VTC",
 		ogLocale: "fr_FR",
 		ogImageAlt: "Berline de chauffeur privé N-drive",
@@ -492,6 +498,12 @@ const en: Dictionary = {
 		placesTitle: "Where I pick up and drop off",
 		quoteNote: "The quote is free, and you know the price before you get in.",
 		othersTitle: "Other trips",
+		nearbyTitle: "Nearby trips",
+		alsoServes: "I also pick up in",
+		faqEyebrow: "Good to know",
+		faqTitle: "Before you book",
+		zones: "Areas served",
+		allZones: "All areas served",
 		serviceType: "Private driver",
 		ogLocale: "en_GB",
 		ogImageAlt: "N-drive private driver sedan",

@@ -1,4 +1,6 @@
+import { DESTINATIONS_PROVENCE } from "@/lib/destinations-provence";
 import type { Locale } from "@/lib/i18n";
+import type { DepartmentCode } from "@/lib/zones";
 
 export type Destination = {
 	slug: string;
@@ -17,17 +19,39 @@ export type Destination = {
 	places: string[];
 	/** Temps de trajet indicatif, sans prix (tout passe par le devis) */
 	travel?: string;
+	department?: DepartmentCode;
+	/** Questions propres à cette ville (pas de copier-coller d'une page à l'autre) */
+	faq?: { question: string; answer: string }[];
+	/** Pages voisines à lier en bas de page ; sinon, toutes les autres */
+	nearby?: string[];
+	/** Dernière vraie modification du contenu (AAAA-MM-JJ), pour le sitemap */
+	updated?: string;
 };
 
-export const DESTINATIONS: Destination[] = [
+const DESTINATIONS_MAIN: Destination[] = [
 	{
 		slug: "vtc-avignon",
+		department: "84",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Pouvez-vous entrer dans l’intra-muros ?",
+				answer:
+					"Oui, dans la plupart des rues ouvertes aux voitures. Certaines zones sont piétonnes ou fermées par des bornes : dans ce cas, je vous attends à la porte des remparts la plus proche.",
+			},
+			{
+				question: "Où se retrouver pendant le Festival ?",
+				answer:
+					"En juillet, on choisit une porte des remparts ou un parking facile à trouver, car le centre est en grande partie fermé. Je vous confirme le point exact à la réservation.",
+			},
+		],
+		nearby: ["vtc-gare-tgv-avignon", "transfert-aeroport-avignon", "vtc-le-pontet", "vtc-villeneuve-les-avignon", "vtc-sorgues", "vtc-chateaurenard"],
 		alternate: "private-driver-avignon",
 		name: "Avignon",
 		title: "VTC Avignon : chauffeur privé 24h/24",
 		description:
 			"Votre chauffeur VTC à Avignon, jour et nuit : centre-ville, gare TGV, aéroport, Le Pontet, Villeneuve-lès-Avignon. Devis gratuit, je vous rappelle vite.",
-		h1: "Chauffeur privé VTC à Avignon",
+		h1: "VTC à Avignon : intra-muros, gares et alentours",
 		intro:
 			"J’habite Avignon et j’y roule tous les jours. Que vous alliez à l’autre bout de la ville ou dans un village à côté, je vous y emmène, de jour comme de nuit, avec un prix fixé avant de partir.",
 		image: "/images/avignon.webp",
@@ -59,9 +83,24 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-gare-tgv-avignon",
+		department: "84",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Avignon TGV et Avignon Centre, est-ce la même gare ?",
+				answer:
+					"Non. Avignon TGV est à Courtine, au sud de la ville, et Avignon Centre est au pied des remparts. Vérifiez votre billet et indiquez la bonne gare dans le devis.",
+			},
+			{
+				question: "Où vous retrouver à la sortie du train ?",
+				answer:
+					"Devant la gare. On fixe le point exact à la réservation et vous avez mon numéro : appelez-moi en descendant du train si vous ne me voyez pas.",
+			},
+		],
+		nearby: ["vtc-avignon", "vtc-saint-remy-de-provence", "vtc-apt-luberon", "vtc-chateaurenard", "vtc-uzes-pont-du-gard", "vtc-orange"],
 		alternate: "avignon-tgv-station-transfer",
 		name: "Gare TGV d’Avignon",
-		title: "VTC gare TGV Avignon : chauffeur à l’arrivée de votre train",
+		title: "VTC gare TGV Avignon : chauffeur à votre arrivée",
 		description:
 			"Un VTC qui vous attend à la gare d’Avignon TGV, à la descente du train. Retard ? J’attends sans frais. Trajets vers Avignon et toute la région.",
 		h1: "VTC à la gare TGV d’Avignon",
@@ -95,6 +134,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "transfert-aeroport-marseille",
+		department: "13",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Combien de temps faut-il d’Avignon à l’aéroport de Marseille ?",
+				answer:
+					"Environ 1 heure par l’A7. Le matin et en fin de journée, je prévois une marge de 20 à 30 minutes pour l’approche de Marignane.",
+			},
+			{
+				question: "Mon vol est annulé, que se passe-t-il ?",
+				answer:
+					"Prévenez-moi dès que vous le savez. On décale le trajet à votre nouveau vol, sans refaire toute la demande.",
+			},
+		],
+		nearby: ["transfert-aeroport-avignon", "vtc-vitrolles-marignane", "vtc-cavaillon", "vtc-salon-de-provence", "vtc-marseille", "vtc-aix-en-provence"],
 		alternate: "marseille-airport-transfer",
 		name: "Aéroport Marseille Provence",
 		title: "Transfert aéroport Marseille depuis Avignon en VTC",
@@ -130,6 +184,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-aix-en-provence",
+		department: "13",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Aix TGV ou Avignon TGV, quelle gare choisir ?",
+				answer:
+					"Cela dépend de votre point de départ et des horaires. Depuis Aix, la gare d’Aix TGV est à une vingtaine de minutes. Depuis le Vaucluse, Avignon TGV est presque toujours plus pratique.",
+			},
+			{
+				question: "Pouvez-vous attendre pendant mon rendez-vous à Aix ?",
+				answer:
+					"Oui. Indiquez la durée prévue dans le devis. Si la réunion déborde, un message suffit.",
+			},
+		],
+		nearby: ["vtc-pertuis", "vtc-marseille", "vtc-salon-de-provence", "transfert-aeroport-marseille", "vtc-brignoles-saint-maximin", "vtc-aubagne"],
 		alternate: "private-driver-aix-en-provence",
 		name: "Aix-en-Provence",
 		title: "VTC Aix-en-Provence : chauffeur privé depuis Avignon",
@@ -160,6 +229,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-marseille",
+		department: "13",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "À quelle heure partir d’Avignon pour une croisière à Marseille ?",
+				answer:
+					"Partez de l’heure limite d’embarquement écrite sur votre billet, puis enlevez 2 h 30 : 1 h 15 de route, le trafic à l’entrée de Marseille et le dépôt des bagages.",
+			},
+			{
+				question: "Allez-vous au Vélodrome les soirs de match ?",
+				answer:
+					"Oui, aller et retour. Le quartier est bloqué après le match, on se retrouve donc à un point un peu plus éloigné, décidé à l’avance.",
+			},
+		],
+		nearby: ["transfert-aeroport-marseille", "vtc-aix-en-provence", "vtc-aubagne", "vtc-la-ciotat-cassis", "vtc-vitrolles-marignane", "vtc-toulon"],
 		alternate: "private-driver-marseille",
 		name: "Marseille",
 		title: "VTC Avignon Marseille : chauffeur privé",
@@ -191,6 +275,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-nimes",
+		department: "30",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Nîmes a deux gares, laquelle indiquer ?",
+				answer:
+					"Nîmes Centre est en ville. Nîmes Pont-du-Gard est à Manduel, à une quinzaine de kilomètres. Le nom exact est sur votre billet, recopiez-le dans le devis.",
+			},
+			{
+				question: "Peut-on s’arrêter au Pont du Gard entre Avignon et Nîmes ?",
+				answer:
+					"Oui, le détour est court. Prévoyez au moins 1 h 30 sur place et signalez l’arrêt à la réservation.",
+			},
+		],
+		nearby: ["vtc-uzes-pont-du-gard", "vtc-tarascon-beaucaire", "vtc-arles", "vtc-montpellier", "vtc-ales", "vtc-villeneuve-les-avignon"],
 		alternate: "private-driver-nimes",
 		name: "Nîmes",
 		title: "VTC Nîmes : chauffeur privé depuis Avignon",
@@ -222,6 +321,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-arles",
+		department: "13",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Allez-vous jusqu’aux Saintes-Maries-de-la-Mer ?",
+				answer:
+					"Oui. Depuis Arles, il faut compter environ 45 minutes de plus à travers la Camargue. Pour le pèlerinage de mai, réservez longtemps à l’avance.",
+			},
+			{
+				question: "Pouvez-vous venir à Saint-Martin-de-Crau ?",
+				answer:
+					"Oui, c’est à un quart d’heure d’Arles. Je peux vous y prendre pour une gare, un aéroport ou un rendez-vous à Avignon.",
+			},
+		],
+		nearby: ["vtc-tarascon-beaucaire", "vtc-saint-remy-de-provence", "vtc-nimes", "vtc-salon-de-provence", "vtc-istres-miramas", "vtc-gare-tgv-avignon"],
 		alternate: "private-driver-arles",
 		name: "Arles",
 		title: "VTC Arles : chauffeur privé depuis Avignon",
@@ -253,6 +367,21 @@ export const DESTINATIONS: Destination[] = [
 	},
 	{
 		slug: "vtc-montpellier",
+		department: "34",
+		updated: "2026-12-30",
+		faq: [
+			{
+				question: "Montpellier Saint-Roch ou Sud de France ?",
+				answer:
+					"Saint-Roch est au centre-ville, Sud de France est au sud-est, près d’Odysseum. Beaucoup de TGV s’arrêtent dans une seule des deux : regardez bien votre billet.",
+			},
+			{
+				question: "Allez-vous jusqu’à Sète ou Béziers ?",
+				answer:
+					"Oui, sur réservation. Sète est à environ 1 h 35 d’Avignon et Béziers à un peu moins de 2 h.",
+			},
+		],
+		nearby: ["vtc-nimes", "transfert-aeroport-avignon", "vtc-arles", "vtc-ales", "vtc-uzes-pont-du-gard"],
 		alternate: "private-driver-montpellier",
 		name: "Montpellier",
 		title: "VTC Montpellier : chauffeur privé depuis Avignon",
@@ -283,6 +412,8 @@ export const DESTINATIONS: Destination[] = [
 		travel: "Avignon → Montpellier : environ 1 h 10, selon la circulation.",
 	},
 ];
+
+export const DESTINATIONS: Destination[] = [...DESTINATIONS_MAIN, ...DESTINATIONS_PROVENCE];
 
 // Pages anglaises, servies sous /en/…
 export const DESTINATIONS_EN: Destination[] = [
