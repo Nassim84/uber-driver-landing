@@ -92,7 +92,7 @@ export function Reviews({ locale = "fr" }: { locale?: Locale }) {
               key={review.name}
               className="flex h-full flex-col rounded-2xl border border-border bg-background p-6"
             >
-              <div className="flex gap-0.5" aria-label={t.starsLabel}>
+              <div className="flex gap-0.5" role="img" aria-label={t.starsLabel}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="size-4 fill-primary text-primary" />
                 ))}

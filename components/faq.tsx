@@ -1,8 +1,12 @@
 import { ChevronDown } from "lucide-react"
 import { getDictionary, type Locale } from "@/lib/i18n"
+import { nbsp } from "@/lib/utils"
 
-export function Faq({ locale = "fr" }: { locale?: Locale }) {
-  const t = getDictionary(locale).faq
+type FaqContent = { eyebrow: string; title: string; items: { question: string; answer: string }[] }
+
+/** Sans `content`, affiche la FAQ générale de l'accueil */
+export function Faq({ locale = "fr", content }: { locale?: Locale; content?: FaqContent }) {
+  const t = content ?? getDictionary(locale).faq
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -38,10 +42,10 @@ export function Faq({ locale = "fr" }: { locale?: Locale }) {
               className="group rounded-2xl border border-border bg-card/40 transition-colors open:border-primary/40"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display font-semibold [&::-webkit-details-marker]:hidden">
-                {item.question}
+                {nbsp(item.question)}
                 <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
               </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+              <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{nbsp(item.answer)}</p>
             </details>
           ))}
         </div>

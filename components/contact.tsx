@@ -1,5 +1,6 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { getDictionary, type Locale } from "@/lib/i18n"
+import { nbsp } from "@/lib/utils"
 import { RideLink } from "@/components/ride-link"
 
 export function Contact({ locale = "fr" }: { locale?: Locale }) {
@@ -16,11 +17,11 @@ export function Contact({ locale = "fr" }: { locale?: Locale }) {
                 {t.eyebrow}
               </span>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-                {t.title}
+                {nbsp(t.title)}
               </h2>
               <a
                 href="tel:+33767603284"
-                className="mt-6 inline-block font-display text-4xl font-bold tracking-tight text-primary transition-opacity hover:opacity-80 sm:text-5xl"
+                className="mt-6 inline-block font-display text-[1.7rem] font-bold whitespace-nowrap min-[400px]:text-3xl tracking-tight text-primary transition-opacity hover:opacity-80 sm:text-5xl"
               >
                 +33 7 67 60 32 84
               </a>
