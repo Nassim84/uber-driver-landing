@@ -51,9 +51,9 @@ const DESTINATIONS_MAIN: Destination[] = [
 		title: "VTC Avignon : chauffeur privé 24h/24",
 		description:
 			"Votre chauffeur VTC à Avignon, jour et nuit : centre-ville, gare TGV, aéroport, Le Pontet, Villeneuve-lès-Avignon. Devis gratuit, je vous rappelle vite.",
-		h1: "VTC à Avignon : intra-muros, gares et alentours",
+		h1: "VTC et chauffeur privé à Avignon",
 		intro:
-			"J’habite Avignon et j’y roule tous les jours. Que vous alliez à l’autre bout de la ville ou dans un village à côté, je vous y emmène, de jour comme de nuit, avec un prix fixé avant de partir.",
+			"Chauffeur VTC, j’habite Avignon et j’y roule tous les jours. Que vous alliez à l’autre bout de la ville ou dans un village à côté, je vous y emmène, de jour comme de nuit, avec un prix fixé avant de partir.",
 		image: "/images/avignon.webp",
 		imageAlt: "Pont d’Avignon et palais des Papes au coucher du soleil",
 		sections: [
